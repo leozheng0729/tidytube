@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="nl" data-site-locale="nl"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TidyTube – YouTube-video’s filteren en Shorts verbergen</title>
+    <meta name="description" content="TidyTube is een Chrome-extensie. Verberg Shorts en filter op duur. Pro voegt trefwoorden, kanalen, uploaddatum en weergaven toe, plus eigen kaartindelingen voor abonnementen en kanalen.">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <!-- site-metadata:start -->
+      <link rel="canonical" href="https://tidytube.online/nl/">
+      <link rel="alternate" hreflang="en" href="https://tidytube.online/">
+      <link rel="alternate" hreflang="de" href="https://tidytube.online/de/">
+      <link rel="alternate" hreflang="nl" href="https://tidytube.online/nl/">
+      <link rel="alternate" hreflang="es" href="https://tidytube.online/es/">
+      <link rel="alternate" hreflang="fr" href="https://tidytube.online/fr/">
+      <link rel="alternate" hreflang="it" href="https://tidytube.online/it/">
+      <link rel="alternate" hreflang="pl" href="https://tidytube.online/pl/">
+      <link rel="alternate" hreflang="ru" href="https://tidytube.online/ru/">
+      <link rel="alternate" hreflang="zh-Hans" href="https://tidytube.online/zh-hans/">
+      <link rel="alternate" hreflang="zh-Hant" href="https://tidytube.online/zh-hant/">
+      <link rel="alternate" hreflang="ja" href="https://tidytube.online/ja/">
+      <link rel="alternate" hreflang="ko" href="https://tidytube.online/ko/">
+      <link rel="alternate" hreflang="x-default" href="https://tidytube.online/">
+      <link rel="alternate" type="text/plain" title="TidyTube product facts" href="https://tidytube.online/llms.txt">
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="TidyTube">
+      <meta property="og:locale" content="nl_NL">
+      <meta property="og:url" content="https://tidytube.online/nl/">
+      <meta property="og:title" content="TidyTube – YouTube-video’s filteren en Shorts verbergen">
+      <meta property="og:description" content="TidyTube is een Chrome-extensie. Verberg Shorts en filter op duur. Pro voegt trefwoorden, kanalen, uploaddatum en weergaven toe, plus eigen kaartindelingen voor abonnementen en kanalen.">
+      <meta property="og:image" content="https://tidytube.online/images/social-preview.jpg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="675">
+      <meta property="og:image:alt" content="Twee kaartindelingen en live zijbalk">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="TidyTube – YouTube-video’s filteren en Shorts verbergen">
+      <meta name="twitter:description" content="TidyTube is een Chrome-extensie. Verberg Shorts en filter op duur. Pro voegt trefwoorden, kanalen, uploaddatum en weergaven toe, plus eigen kaartindelingen voor abonnementen en kanalen.">
+      <meta name="twitter:image" content="https://tidytube.online/images/social-preview.jpg">
+      <meta name="twitter:image:alt" content="Twee kaartindelingen en live zijbalk">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://tidytube.online/#extension","name":"TidyTube - YouTube Video Filter, Hide Shorts & Custom Layout","alternateName":"TidyTube","applicationCategory":"BrowserApplication","applicationSubCategory":"Chrome extension","softwareRequirements":"Google Chrome (desktop)","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"TidyTube is een Chrome-extensie. Verberg Shorts en filter op duur. Pro voegt trefwoorden, kanalen, uploaddatum en weergaven toe, plus eigen kaartindelingen voor abonnementen en kanalen.","url":"https://tidytube.online/","mainEntityOfPage":"https://tidytube.online/nl/","inLanguage":["en","de","nl","es","fr","it","pl","ru","zh-Hans","zh-Hant","ja","ko"],"sameAs":["https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc"],"installUrl":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc","downloadUrl":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc","image":"https://tidytube.online/images/social-preview.jpg","screenshot":"https://tidytube.online/images/ui-layout-scene.png","softwareHelp":{"@type":"CreativeWork","url":"https://tidytube.online/guide/","inLanguage":"en"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc"},{"@type":"Offer","name":"Pro — one-time payment","price":"9.99","priceCurrency":"USD","url":"https://tidytube.online/nl/#price"}]}</script>
+    <!-- site-metadata:end -->
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body class="lp">
+    <a class="skip-link" href="#top">Naar inhoud</a>
+    <header class="lp-header lp-shell">
+      <a class="lp-brand" href="#top" aria-label="TidyTube home"><img src="../images/logo.png" alt=""><span>TidyTube</span></a>
+      <nav class="lp-nav">
+        <a href="#features">Functies</a><a href="#layout">Kaartindeling</a><a href="#price">Prijzen</a><a href="#faq">FAQ</a>
+      </nav>
+      <div class="lp-hact">
+        <div class="lp-language">
+          <button id="language-trigger" class="language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu" hidden="">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>
+            </svg>
+            <span id="language-current">Nederlands</span>
+            <svg class="language-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5"></path>
+            </svg>
+          </button>
+          <div id="language-menu" class="language-menu" role="listbox" aria-label="Taal" hidden=""></div>
+        </div>
+        <a class="lp-chrome" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt=""><span>Toevoegen aan Chrome</span></a>
+      </div>
+    </header>
+    <main id="top">
+      <section class="lp-hero lp-shell">
+        <div>
+          <p class="eyebrow">Voor een opgeruimd YouTube</p>
+          <h1 data-site-text="hero">YouTube-video’s filteren en Shorts verbergen</h1>
+          <p class="lead">
+            <span data-site-text="intro">TidyTube is een Chrome-extensie.</span>
+            <span>Verberg Shorts en filter op duur. Pro voegt trefwoorden, kanalen, uploaddatum en weergaven toe, plus eigen kaartindelingen voor abonnementen en kanalen.</span>
+          </p>
+          <div class="lp-hero-actions">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt="" style="width: 16px; height: 16px"><span>Gratis toevoegen aan Chrome</span></a>
+            <a class="lp-secbtn" href="#layout">Bekijk het in actie</a>
+          </div>
+          <div class="trust">
+            <span>Basis altijd gratis</span><span>Pro: eenmalige betaling</span><span>Regels lokaal opgeslagen</span>
+          </div>
+        </div>
+        <div class="cmp">
+          <div class="cmp-bar">
+            <span class="lbl">Na · met jouw regels en indeling</span><span class="bge">Live voorbeeld</span>
+          </div>
+          <div class="cmp-stage">
+            <img src="../images/ui-layout-scene.png" width="1764" height="1626" fetchpriority="high" alt="Twee kaartindelingen en live zijbalk" data-site-alt="hero">
+          </div>
+          <div class="cmp-cap">
+            Illustratie: het resultaat hangt af van pagina en instellingen
+          </div>
+        </div>
+      </section>
+      <section id="features" class="lp-split lp-shell">
+        <div class="split-c">
+          <p class="eyebrow">Inhoud verbergen</p>
+          <h2>Wat je niet wilt zien,<br>staat niet meer in de weg.</h2>
+          <p class="sec-lead">
+            Verberg afleiding en kies waar dit geldt.
+          </p>
+          <ul class="check">
+            <li>
+              <strong>Shorts verbergen</strong><span>Minder ingangen en kaarten voor korte video's.</span>
+            </li>
+            <li>
+              <strong>‘Meest relevant’-aanbevelingen verbergen</strong><span>Verberg deze module op ondersteunde pagina’s.</span>
+            </li>
+            <li>
+              <strong>Livestreams verbergen</strong><span>Houd je overzicht vrij van livestreams.</span>
+            </li>
+            <li>
+              <strong>Pagina-advertenties verbergen <span class="pill pill-pro">Pro</span></strong><span>Verberg herkenbare advertentie-elementen.</span>
+            </li>
+          </ul>
+          <p class="fine">
+            Schakel opties uit of pas ze toe op abonnementen of ondersteunde pagina’s op de hele site.
+          </p>
+        </div>
+        <div class="split-img popup-visual">
+          <img src="../images/ui-popup-view.png" alt="Inhoud verbergen" width="664" height="1272" loading="lazy" data-site-alt="hiding">
+        </div>
+      </section>
+      <section id="filters" class="lp-split lp-split-rev lp-shell" style="border-top: 1px solid var(--line)">
+        <div class="split-c">
+          <p class="eyebrow">Videofilters</p>
+          <h2>Jij bepaalt de filters.</h2>
+          <p class="sec-lead">
+            Stel voorwaarden in en zoek minder.
+          </p>
+          <ul class="check">
+            <li>
+              <strong>Videoduur <span class="pill pill-free">Gratis</span></strong><span>Kies een duur of eigen onder- en bovengrens.</span>
+            </li>
+            <li>
+              <strong>Uploaddatum <span class="pill pill-pro">Pro</span></strong><span>Bekijk recente video's of een datumbereik.</span>
+            </li>
+            <li>
+              <strong>Weergaven <span class="pill pill-pro">Pro</span></strong><span>Stel een minimum en maximum in.</span>
+            </li>
+            <li>
+              <strong>Trefwoorden en kanalen
+                <span class="pill pill-pro">Pro</span></strong><span>Opnemen of uitsluiten op titel of kanaalnaam.</span>
+            </li>
+          </ul>
+          <p class="fine">
+            Ondersteunt bevat tekst, exacte overeenkomst, heel woord en hoofdletters. Voeg regels toe via het blokkeerpictogram op een kaart.
+          </p>
+        </div>
+        <div class="split-img popup-visual">
+          <img src="../images/ui-popup-filters.png" alt="Videofilters" width="664" height="1790" loading="lazy" data-site-alt="filters">
+        </div>
+      </section>
+      <section id="layout" class="layout-band">
+        <div class="lp-shell">
+          <div class="center">
+            <p class="eyebrow">Kaartindeling · Hoofdfunctie</p>
+            <h2>Niet alleen filteren, ook mooier ordenen.</h2>
+            <p class="sec-lead">
+              Stel abonnementen en kanaalvideo’s apart in. Open de zijbalk en pas direct aan.
+            </p>
+            <div class="tagrow">
+              <span class="ftag pro">Alleen Pro</span><span class="ftag">Twee aparte contexten</span><span class="ftag">Live voorbeeld</span><span class="ftag">Automatisch opslaan</span>
+            </div>
+          </div>
+          <div class="layout-visual">
+            <img src="../images/ui-layout-scene.png" width="1764" height="1626" loading="lazy" alt="Kaartindeling">
+          </div>
+          <div class="groups">
+            <div class="gcard">
+              <span class="gi">01</span>
+              <h3>Indeling en info</h3>
+              <p>
+                Verplaats miniaturen en toon of verberg avatar, info en menu.
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">02</span>
+              <h3>Formaat en afstand</h3>
+              <p>
+                Compact, standaard of ruim: pas breedte, miniaturen en tussenruimte aan.
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">03</span>
+              <h3>Lettertype en beschrijving</h3>
+              <p>
+                Pas tekstgroottes en het aantal beschrijvingsregels aan.
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">04</span>
+              <h3>Tekstkleuren</h3>
+              <p>Kies eigen kleuren of volg de pagina.</p>
+            </div>
+          </div>
+          <p class="fine center">
+            Na activering werken wijzigingen direct op ondersteunde pagina’s, zonder extra opslaan.
+          </p>
+        </div>
+      </section>
+      <section id="personalize" class="lp-split lp-shell">
+        <div class="split-c">
+          <p class="eyebrow">Voorinstellingen en personalisatie</p>
+          <h2>Bewaar je vaste regels<br>en begin niet steeds opnieuw.</h2>
+          <ul class="check">
+            <li>
+              <strong>Eigen voorinstellingen
+                <span class="pill pill-pro">Pro</span></strong><span>Bewaar trefwoorden en kanalen in groepen en voeg ze aan filters toe.</span>
+            </li>
+            <li>
+              <strong>Instellingen importeren / exporteren
+                <span class="pill pill-pro">Pro</span></strong><span>Maak back-ups of verhuis handmatig naar een andere browser.</span>
+            </li>
+            <li>
+              <strong>Thema’s en uiterlijk</strong><span>Indigo is gratis; Pro ontgrendelt Teal en Amber. Licht, donker en systeem zijn gratis.</span>
+            </li>
+            <li>
+              <strong>12 talen</strong><span>De eerste taal volgt browser en regio; handmatig aanpasbaar.</span>
+            </li>
+          </ul>
+          <p class="fine">
+            Deutsch · English · Nederlands · español · français · italiano · polski · русский · Chinese (Simplified) · Chinese (Traditional) · Japanese · 한국어
+          </p>
+        </div>
+        <div class="split-img">
+          <img src="../images/ui-themes.png" width="1764" height="1384" loading="lazy" alt="Thema’s en uiterlijk">
+        </div>
+      </section>
+      <section id="steps" class="steps lp-shell" style="border-top: 1px solid var(--line)">
+        <div>
+          <p class="eyebrow">Aan de slag</p>
+          <h2>Begin met een kleine aanpassing.</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step">
+            <span class="sn">01</span>
+            <h3>TidyTube installeren</h3>
+            <p>
+              Voeg toe vanuit de Chrome Web Store en zet vast op de werkbalk.
+            </p>
+          </div>
+          <div class="step">
+            <span class="sn">02</span>
+            <h3>YouTube openen</h3>
+            <p>Klik op het pictogram op een ondersteunde YouTube-pagina.</p>
+          </div>
+          <div class="step">
+            <span class="sn">03</span>
+            <h3>Weergave of Filters kiezen</h3>
+            <p>
+              Probeer duur en verbergen gratis; Pro geeft meer controle.
+            </p>
+          </div>
+          <div class="step">
+            <span class="sn">04</span>
+            <h3>Verder kijken</h3>
+            <p>
+              Instellingen worden direct opgeslagen en toegepast binnen je bereik.
+            </p>
+          </div>
+        </div>
+        <p class="fine center">
+          Het pictogram werkt alleen op ondersteunde YouTube-pagina’s.
+        </p>
+      </section>
+      <section id="price" class="price-band">
+        <div class="lp-shell">
+          <div class="center">
+            <p class="eyebrow">Prijzen</p>
+            <h2>De basis gratis. Meer controle met één betaling.</h2>
+          </div>
+          <div class="price-grid">
+            <div class="pcard">
+              <h3>Gratis</h3>
+              <p class="pdesc-top">Basis altijd gratis</p>
+              <div class="pamt">US$0</div>
+              <p class="pdesc">
+                Begin met videoduur en inhoud verbergen.
+              </p>
+              <div class="pbtn">
+                <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt="" style="width: 16px; height: 16px"><span>Gratis toevoegen aan Chrome</span></a>
+              </div>
+              <ul class="pfeat">
+                <li>Filteren op duur</li>
+                <li>Shorts, aanbevelingen en streams verbergen</li>
+                <li>Indigo-thema en licht/donker</li>
+                <li>12 talen</li>
+              </ul>
+            </div>
+            <div class="pcard pro">
+              <span class="pbadge">Eén betaling · blijvend ontgrendeld</span>
+              <h3>Pro</h3>
+              <p class="pdesc-top">Eén betaling, blijvend ontgrendeld</p>
+              <div class="pamt">US$9.99 <small>eenmalig</small></div>
+              <p class="pdesc">
+                Gerichter filteren, vrijer indelen.
+              </p>
+              <div class="pbtn">
+                <button type="button" class="btn btn-primary" data-open-pro="">
+                  Pro activeren in de extensie
+                </button>
+              </div>
+              <p class="pnote">
+                Open na installatie Account en Pro, meld je aan en koop. Geen abonnement of automatische verlenging.
+              </p>
+              <ul class="pfeat">
+                <li>Alles van Gratis</li>
+                <li>Filters op datum en weergaven</li>
+                <li>Trefwoord- en kanaalregels</li>
+                <li>Snel blokkeren en voorinstellingsgroepen</li>
+                <li>Pagina-advertenties verbergen</li>
+                <li>Twee kaartindelingen en live zijbalk</li>
+                <li>Instellingen importeren / exporteren</li>
+                <li>Teal- en Amber-thema’s</li>
+              </ul>
+            </div>
+          </div>
+          <details class="comparison lp-shell">
+            <summary>Volledige vergelijking Gratis en Pro (19 functies)</summary>
+            <div class="comparison-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Functie</th>
+                    <th scope="col">Gratis</th>
+                    <th scope="col">Pro</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-body">
+                  <!-- site-comparison:start -->
+                  <tr><th scope="row">Kies een duur of eigen onder- en bovengrens.</th><td class="yes" aria-label="Inbegrepen">✓</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Shorts verbergen</th><td class="yes" aria-label="Inbegrepen">✓</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">‘Meest relevant’-aanbevelingen verbergen</th><td class="yes" aria-label="Inbegrepen">✓</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Livestreams verbergen</th><td class="yes" aria-label="Inbegrepen">✓</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Bekijk recente video's of een datumbereik.</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Stel een minimum en maximum in.</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Opnemen of uitsluiten op titel of kanaalnaam.</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Ondersteunt bevat tekst, exacte overeenkomst, heel woord en hoofdletters. Voeg regels toe via het blokkeerpictogram op een kaart.</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Snel blokkeren en voorinstellingsgroepen</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Eigen voorinstellingen</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Pagina-advertenties verbergen</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Twee kaartindelingen en live zijbalk</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Live voorbeeld</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Instellingen importeren / exporteren</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Indigo-thema en licht/donker</th><td class="yes" aria-label="Inbegrepen">✓</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Teal- en Amber-thema’s</th><td class="no" aria-label="Niet inbegrepen">—</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Licht / donker / systeem</th><td class="yes" aria-label="Inbegrepen">✓</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">12 talen</th><td class="yes" aria-label="Inbegrepen">✓</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+                  <tr><th scope="row">Hoofdschakelaar, bereik en automatisch opslaan</th><td class="yes" aria-label="Inbegrepen">✓</td><td class="yes" aria-label="Inbegrepen">✓</td></tr>
+    <!-- site-comparison:end -->
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="faq" class="faq lp-shell">
+        <h2>Wat je misschien wilt weten.</h2>
+        <details open="">
+          <summary>Kan ik de gratis versie blijven gebruiken?</summary>
+          <p>
+            Ja. Duur, Shorts, aanbevelingen en streams verbergen, basisthema en talen blijven gratis.
+          </p>
+        </details>
+        <details>
+          <summary>Is Pro een abonnement?</summary>
+          <p>
+            Nee. Eén betaling ontgrendelt de bij aankoop vermelde Pro-functies blijvend, zonder automatische verlenging.
+          </p>
+        </details>
+        <details>
+          <summary>Waar kan ik kaarten aanpassen?</summary>
+          <p>
+            Op YouTube-abonnementen en kanaalvideopagina’s. Ze bewaren elk hun indeling en kunnen tegelijk actief zijn.
+          </p>
+        </details>
+        <details>
+          <summary>Moet ik vernieuwen of opslaan?</summary>
+          <p>
+            Instellingen worden automatisch opgeslagen en direct toegepast op actieve, ondersteunde pagina’s.
+          </p>
+        </details>
+        <details>
+          <summary>Slaat het alle YouTube-advertenties over?</summary>
+          <p>
+            Dat beloven we niet. Pro verbergt herkenbare pagina-advertenties, niet alle advertenties in video's.
+          </p>
+        </details>
+        <details>
+          <summary>Synchroniseren regels tussen apparaten?</summary>
+          <p>
+            Nee. Regels en indelingen blijven lokaal. Pro biedt handmatige back-up en migratie via import/export.
+          </p>
+        </details>
+        <details>
+          <summary>Moet ik me bij YouTube aanmelden?</summary>
+          <p>
+            Geen extra YouTube-toestemming nodig. De abonnementenpagina kan wel een YouTube-login vereisen. Voor Pro kopen en controleren is een TidyTube-account nodig.
+          </p>
+        </details>
+        <details>
+          <summary>Waarom zijn sommige video's niet gefilterd?</summary>
+          <p>
+            Controleer hoofdschakelaar, bereik en voorwaarden. Ontbrekende gegevens of paginawijzigingen kunnen herkenning beïnvloeden.
+          </p>
+        </details>
+      </section>
+      <section class="finalcta lp-shell">
+        <div>
+          <p class="eyebrow">Wanneer jij wilt</p>
+          <h2>YouTube zoals jij wilt kijken.</h2>
+          <p>Begin gratis en ontgrendel Pro als je meer nodig hebt.</p>
+        </div>
+        <a class="lp-chrome" style="font-size: 13px; padding: 12px 18px" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt=""><span>Gratis toevoegen aan Chrome</span></a>
+      </section>
+    </main>
+    <footer class="lp-footer lp-shell">
+      <div class="fl">
+        <div class="lp-brand" style="font-size: 15px">
+          <img src="../images/logo.png" alt="" style="width: 24px; height: 24px"><span>TidyTube</span>
+        </div>
+        <nav class="flnav">
+          <a href="#steps">Hulp</a><a href="../guide/" hreflang="en" data-site-text="guide">Handleiding (Engels)</a><a href="https://github.com/leozheng0729/source/issues" target="_blank" rel="noopener noreferrer">Contact met support</a><button type="button" data-policy="privacy">Privacy</button><button type="button" data-policy="terms">Gebruiksvoorwaarden</button><button type="button" data-policy="refund">Terugbetalingen</button>
+        </nav>
+      </div>
+      <nav class="site-languages" id="site-languages" aria-label="Taal">
+        <!-- site-languages:start -->
+        <a href="../" data-locale="en" lang="en" hreflang="en">English</a>
+        <a href="../de/" data-locale="de" lang="de" hreflang="de">Deutsch</a>
+        <a href="../nl/" data-locale="nl" lang="nl" hreflang="nl" aria-current="page">Nederlands</a>
+        <a href="../es/" data-locale="es" lang="es" hreflang="es">Español</a>
+        <a href="../fr/" data-locale="fr" lang="fr" hreflang="fr">Français</a>
+        <a href="../it/" data-locale="it" lang="it" hreflang="it">Italiano</a>
+        <a href="../pl/" data-locale="pl" lang="pl" hreflang="pl">Polski</a>
+        <a href="../ru/" data-locale="ru" lang="ru" hreflang="ru">Русский</a>
+        <a href="../zh-hans/" data-locale="zh_CN" lang="zh-Hans" hreflang="zh-Hans">中文（中国）</a>
+        <a href="../zh-hant/" data-locale="zh_TW" lang="zh-Hant" hreflang="zh-Hant">中文（台灣）</a>
+        <a href="../ja/" data-locale="ja" lang="ja" hreflang="ja">日本語</a>
+        <a href="../ko/" data-locale="ko" lang="ko" hreflang="ko">한국어</a>
+    <!-- site-languages:end -->
+      </nav>
+      <p class="disc">
+        TidyTube is onafhankelijk, zonder banden met of goedkeuring door YouTube of Google. YouTube is een handelsmerk van Google LLC.
+      </p>
+    </footer>
+    <dialog id="pro-modal" class="site-dialog" aria-labelledby="pro-modal-title">
+      <button class="dialog-close" type="button" data-close-modal="" aria-label="Sluiten">
+        ×
+      </button>
+      <h2 id="pro-modal-title" tabindex="-1">
+        Pro activeren in de extensie
+      </h2>
+      <p>Installeer TidyTube en volg deze stappen:</p>
+      <ol class="upgrade-steps">
+        <li>
+          <strong>Extensie installeren</strong>
+          <p>
+            Voeg TidyTube toe uit de Chrome Web Store en zet vast op de werkbalk.
+          </p>
+        </li>
+        <li>
+          <strong>Account en Pro openen</strong>
+          <p>
+            Open het pictogram op een ondersteunde pagina en ga naar Account en Pro.
+          </p>
+        </li>
+        <li>
+          <strong>Aanmelden en kopen</strong>
+          <p>
+            Meld je aan bij TidyTube en betaal eenmaal US$9.99 voor blijvende Pro-toegang.
+          </p>
+        </li>
+      </ol>
+      <a class="btn btn-primary btn-block" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" width="16" height="16" alt=""><span>Gratis toevoegen aan Chrome</span></a>
+    </dialog>
+    <dialog id="policy-dialog" class="site-dialog" aria-labelledby="policy-title">
+      <button class="dialog-close" type="button" data-close-modal="" aria-label="Sluiten">
+        ×
+      </button>
+      <h2 id="policy-title" tabindex="-1"></h2>
+      <p id="policy-copy"></p>
+      <a href="https://github.com/leozheng0729/source/issues" target="_blank" rel="noopener noreferrer">Contact met support</a>
+    </dialog>
+    <!-- site-settings:start -->
+    <script type="application/json" id="site-settings">{"language":"Taal","close":"Sluiten","policies":{"privacy":["Privacy","Regels en indelingen blijven lokaal. Aanmelden en controle gebruiken online diensten; Stripe verwerkt de betaling. Dit vervangt niet het volledige privacybeleid. Vraag de ontwikkelaar om details."],"terms":["Gebruiksvoorwaarden","TidyTube is onafhankelijk voor ondersteunde pagina’s. YouTube-wijzigingen kunnen functies beïnvloeden. Pro is een eenmalige aankoop van genoemde functies zonder verlenging. Volledige voorwaarden via de ontwikkelaar."],"refund":["Terugbetalingen","Bevestig terugbetalingsvoorwaarden met de ontwikkelaar. Geen vaste termijn beloofd. Geef bestelnummer en aankoopmail, nooit wachtwoord of volledige kaartgegevens."]}}</script>
+    <!-- site-settings:end -->
+    <script defer="" src="../script.js"></script>
+  
+
+</body></html>

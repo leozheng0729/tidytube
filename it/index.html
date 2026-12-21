@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="it" data-site-locale="it"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TidyTube – Filtra i video di YouTube e nascondi gli Shorts</title>
+    <meta name="description" content="TidyTube è un’estensione per Chrome. Nascondi Shorts e filtra per durata. Pro aggiunge parole chiave, canali, data e visualizzazioni e personalizza le schede di iscrizioni e canali.">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <!-- site-metadata:start -->
+      <link rel="canonical" href="https://tidytube.online/it/">
+      <link rel="alternate" hreflang="en" href="https://tidytube.online/">
+      <link rel="alternate" hreflang="de" href="https://tidytube.online/de/">
+      <link rel="alternate" hreflang="nl" href="https://tidytube.online/nl/">
+      <link rel="alternate" hreflang="es" href="https://tidytube.online/es/">
+      <link rel="alternate" hreflang="fr" href="https://tidytube.online/fr/">
+      <link rel="alternate" hreflang="it" href="https://tidytube.online/it/">
+      <link rel="alternate" hreflang="pl" href="https://tidytube.online/pl/">
+      <link rel="alternate" hreflang="ru" href="https://tidytube.online/ru/">
+      <link rel="alternate" hreflang="zh-Hans" href="https://tidytube.online/zh-hans/">
+      <link rel="alternate" hreflang="zh-Hant" href="https://tidytube.online/zh-hant/">
+      <link rel="alternate" hreflang="ja" href="https://tidytube.online/ja/">
+      <link rel="alternate" hreflang="ko" href="https://tidytube.online/ko/">
+      <link rel="alternate" hreflang="x-default" href="https://tidytube.online/">
+      <link rel="alternate" type="text/plain" title="TidyTube product facts" href="https://tidytube.online/llms.txt">
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="TidyTube">
+      <meta property="og:locale" content="it_IT">
+      <meta property="og:url" content="https://tidytube.online/it/">
+      <meta property="og:title" content="TidyTube – Filtra i video di YouTube e nascondi gli Shorts">
+      <meta property="og:description" content="TidyTube è un’estensione per Chrome. Nascondi Shorts e filtra per durata. Pro aggiunge parole chiave, canali, data e visualizzazioni e personalizza le schede di iscrizioni e canali.">
+      <meta property="og:image" content="https://tidytube.online/images/social-preview.jpg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="675">
+      <meta property="og:image:alt" content="Due layout e barra laterale dal vivo">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="TidyTube – Filtra i video di YouTube e nascondi gli Shorts">
+      <meta name="twitter:description" content="TidyTube è un’estensione per Chrome. Nascondi Shorts e filtra per durata. Pro aggiunge parole chiave, canali, data e visualizzazioni e personalizza le schede di iscrizioni e canali.">
+      <meta name="twitter:image" content="https://tidytube.online/images/social-preview.jpg">
+      <meta name="twitter:image:alt" content="Due layout e barra laterale dal vivo">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://tidytube.online/#extension","name":"TidyTube - YouTube Video Filter, Hide Shorts & Custom Layout","alternateName":"TidyTube","applicationCategory":"BrowserApplication","applicationSubCategory":"Chrome extension","softwareRequirements":"Google Chrome (desktop)","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"TidyTube è un’estensione per Chrome. Nascondi Shorts e filtra per durata. Pro aggiunge parole chiave, canali, data e visualizzazioni e personalizza le schede di iscrizioni e canali.","url":"https://tidytube.online/","mainEntityOfPage":"https://tidytube.online/it/","inLanguage":["en","de","nl","es","fr","it","pl","ru","zh-Hans","zh-Hant","ja","ko"],"sameAs":["https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc"],"installUrl":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc","downloadUrl":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc","image":"https://tidytube.online/images/social-preview.jpg","screenshot":"https://tidytube.online/images/ui-layout-scene.png","softwareHelp":{"@type":"CreativeWork","url":"https://tidytube.online/guide/","inLanguage":"en"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc"},{"@type":"Offer","name":"Pro — one-time payment","price":"9.99","priceCurrency":"USD","url":"https://tidytube.online/it/#price"}]}</script>
+    <!-- site-metadata:end -->
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body class="lp">
+    <a class="skip-link" href="#top">Vai al contenuto</a>
+    <header class="lp-header lp-shell">
+      <a class="lp-brand" href="#top" aria-label="TidyTube home"><img src="../images/logo.png" alt=""><span>TidyTube</span></a>
+      <nav class="lp-nav">
+        <a href="#features">Funzioni</a><a href="#layout">Layout schede</a><a href="#price">Prezzi</a><a href="#faq">FAQ</a>
+      </nav>
+      <div class="lp-hact">
+        <div class="lp-language">
+          <button id="language-trigger" class="language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu" hidden="">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>
+            </svg>
+            <span id="language-current">Italiano</span>
+            <svg class="language-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5"></path>
+            </svg>
+          </button>
+          <div id="language-menu" class="language-menu" role="listbox" aria-label="Lingua" hidden=""></div>
+        </div>
+        <a class="lp-chrome" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt=""><span>Aggiungi a Chrome</span></a>
+      </div>
+    </header>
+    <main id="top">
+      <section class="lp-hero lp-shell">
+        <div>
+          <p class="eyebrow">Per un YouTube più ordinato</p>
+          <h1 data-site-text="hero">Filtra i video di YouTube e nascondi gli Shorts</h1>
+          <p class="lead">
+            <span data-site-text="intro">TidyTube è un’estensione per Chrome.</span>
+            <span>Nascondi Shorts e filtra per durata. Pro aggiunge parole chiave, canali, data e visualizzazioni e personalizza le schede di iscrizioni e canali.</span>
+          </p>
+          <div class="lp-hero-actions">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt="" style="width: 16px; height: 16px"><span>Aggiungi a Chrome — Gratis</span></a>
+            <a class="lp-secbtn" href="#layout">Guarda come funziona</a>
+          </div>
+          <div class="trust">
+            <span>Funzioni base sempre gratis</span><span>Pro: pagamento unico</span><span>Regole salvate localmente</span>
+          </div>
+        </div>
+        <div class="cmp">
+          <div class="cmp-bar">
+            <span class="lbl">Dopo · le tue regole e il tuo layout</span><span class="bge">Anteprima dal vivo</span>
+          </div>
+          <div class="cmp-stage">
+            <img src="../images/ui-layout-scene.png" width="1764" height="1626" fetchpriority="high" alt="Due layout e barra laterale dal vivo" data-site-alt="hero">
+          </div>
+          <div class="cmp-cap">
+            Esempio: i risultati dipendono da pagina e impostazioni
+          </div>
+        </div>
+      </section>
+      <section id="features" class="lp-split lp-shell">
+        <div class="split-c">
+          <p class="eyebrow">Nascondi contenuti</p>
+          <h2>Quello che non vuoi vedere<br>non ti ingombra più.</h2>
+          <p class="sec-lead">
+            Nascondi distrazioni e scegli dove applicarle.
+          </p>
+          <ul class="check">
+            <li>
+              <strong>Nascondi Shorts</strong><span>Riduci accessi e schede dei video brevi.</span>
+            </li>
+            <li>
+              <strong>Nascondi consigli «Più pertinenti»</strong><span>Nascondi il modulo nelle pagine supportate.</span>
+            </li>
+            <li>
+              <strong>Nascondi dirette</strong><span>Tieni libera la lista quando non vuoi dirette.</span>
+            </li>
+            <li>
+              <strong>Nascondi annunci della pagina <span class="pill pill-pro">Pro</span></strong><span>Nascondi gli elementi pubblicitari riconoscibili.</span>
+            </li>
+          </ul>
+          <p class="fine">
+            Disattiva ogni opzione o applicala alle iscrizioni o alle pagine supportate del sito.
+          </p>
+        </div>
+        <div class="split-img popup-visual">
+          <img src="../images/ui-popup-view.png" alt="Nascondi contenuti" width="664" height="1272" loading="lazy" data-site-alt="hiding">
+        </div>
+      </section>
+      <section id="filters" class="lp-split lp-split-rev lp-shell" style="border-top: 1px solid var(--line)">
+        <div class="split-c">
+          <p class="eyebrow">Filtri video</p>
+          <h2>I filtri li scegli tu.</h2>
+          <p class="sec-lead">
+            Imposta le condizioni e cerca meno.
+          </p>
+          <ul class="check">
+            <li>
+              <strong>Durata video <span class="pill pill-free">Gratis</span></strong><span>Scegli una durata o limiti personalizzati.</span>
+            </li>
+            <li>
+              <strong>Data di pubblicazione <span class="pill pill-pro">Pro</span></strong><span>Visualizza video recenti o un intervallo di date.</span>
+            </li>
+            <li>
+              <strong>Visualizzazioni <span class="pill pill-pro">Pro</span></strong><span>Imposta un minimo e un massimo di visualizzazioni.</span>
+            </li>
+            <li>
+              <strong>Parole chiave e canali
+                <span class="pill pill-pro">Pro</span></strong><span>Includi o escludi per titolo o nome del canale.</span>
+            </li>
+          </ul>
+          <p class="fine">
+            Supporta testo contenuto, corrispondenza esatta, parola intera e maiuscole. Aggiungi regole dall’icona di blocco sulla scheda.
+          </p>
+        </div>
+        <div class="split-img popup-visual">
+          <img src="../images/ui-popup-filters.png" alt="Filtri video" width="664" height="1790" loading="lazy" data-site-alt="filters">
+        </div>
+      </section>
+      <section id="layout" class="layout-band">
+        <div class="lp-shell">
+          <div class="center">
+            <p class="eyebrow">Layout schede · Funzione chiave</p>
+            <h2>Non solo filtri: una lista più bella.</h2>
+            <p class="sec-lead">
+              Personalizza separatamente iscrizioni e video dei canali. Apri la barra laterale e modifica dal vivo.
+            </p>
+            <div class="tagrow">
+              <span class="ftag pro">Solo Pro</span><span class="ftag">Due contesti indipendenti</span><span class="ftag">Anteprima dal vivo</span><span class="ftag">Salvataggio automatico</span>
+            </div>
+          </div>
+          <div class="layout-visual">
+            <img src="../images/ui-layout-scene.png" width="1764" height="1626" loading="lazy" alt="Layout schede">
+          </div>
+          <div class="groups">
+            <div class="gcard">
+              <span class="gi">01</span>
+              <h3>Layout e informazioni</h3>
+              <p>
+                Sposta la miniatura e mostra o nascondi avatar, informazioni e menu.
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">02</span>
+              <h3>Dimensioni e spaziatura</h3>
+              <p>
+                Compatto, standard o ampio: regola larghezza, miniature e spazi.
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">03</span>
+              <h3>Caratteri e descrizione</h3>
+              <p>
+                Regola dimensioni dei testi e numero di righe della descrizione.
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">04</span>
+              <h3>Colori del testo</h3>
+              <p>Scegli i colori o usa quelli della pagina.</p>
+            </div>
+          </div>
+          <p class="fine center">
+            Attivato un contesto, le modifiche si applicano subito nelle pagine supportate.
+          </p>
+        </div>
+      </section>
+      <section id="personalize" class="lp-split lp-shell">
+        <div class="split-c">
+          <p class="eyebrow">Preimpostazioni e personalizzazione</p>
+          <h2>Conserva le regole abituali<br>senza ricominciare ogni volta.</h2>
+          <ul class="check">
+            <li>
+              <strong>Preimpostazioni personalizzate
+                <span class="pill pill-pro">Pro</span></strong><span>Salva parole e canali in gruppi e aggiungili ai filtri.</span>
+            </li>
+            <li>
+              <strong>Importa / esporta impostazioni
+                <span class="pill pill-pro">Pro</span></strong><span>Crea copie o trasferisci manualmente in un altro browser.</span>
+            </li>
+            <li>
+              <strong>Temi e aspetto</strong><span>Indigo è gratis; Pro sblocca Teal e Amber. Chiaro, scuro e sistema sono gratuiti.</span>
+            </li>
+            <li>
+              <strong>12 lingue</strong><span>La lingua iniziale segue browser e regione; puoi cambiarla.</span>
+            </li>
+          </ul>
+          <p class="fine">
+            Deutsch · English · Nederlands · español · français · italiano · polski · русский · Chinese (Simplified) · Chinese (Traditional) · Japanese · 한국어
+          </p>
+        </div>
+        <div class="split-img">
+          <img src="../images/ui-themes.png" width="1764" height="1384" loading="lazy" alt="Temi e aspetto">
+        </div>
+      </section>
+      <section id="steps" class="steps lp-shell" style="border-top: 1px solid var(--line)">
+        <div>
+          <p class="eyebrow">Per iniziare</p>
+          <h2>Inizia con una piccola modifica.</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step">
+            <span class="sn">01</span>
+            <h3>Installa TidyTube</h3>
+            <p>
+              Aggiungi dal Chrome Web Store e fissa alla barra.
+            </p>
+          </div>
+          <div class="step">
+            <span class="sn">02</span>
+            <h3>Apri YouTube</h3>
+            <p>Clicca sull’icona in una pagina YouTube supportata.</p>
+          </div>
+          <div class="step">
+            <span class="sn">03</span>
+            <h3>Scegli Vista o Filtri</h3>
+            <p>
+              Prova durata e contenuti nascosti gratis; Pro offre più controllo.
+            </p>
+          </div>
+          <div class="step">
+            <span class="sn">04</span>
+            <h3>Continua a guardare</h3>
+            <p>
+              Le impostazioni si salvano e si applicano subito nell’ambito scelto.
+            </p>
+          </div>
+        </div>
+        <p class="fine center">
+          L’icona è attiva solo sulle pagine YouTube supportate.
+        </p>
+      </section>
+      <section id="price" class="price-band">
+        <div class="lp-shell">
+          <div class="center">
+            <p class="eyebrow">Prezzi</p>
+            <h2>Funzioni base gratis. Più controllo con un pagamento.</h2>
+          </div>
+          <div class="price-grid">
+            <div class="pcard">
+              <h3>Gratis</h3>
+              <p class="pdesc-top">Funzioni base sempre gratis</p>
+              <div class="pamt">US$0</div>
+              <p class="pdesc">
+                Inizia con durata e contenuti nascosti.
+              </p>
+              <div class="pbtn">
+                <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt="" style="width: 16px; height: 16px"><span>Aggiungi a Chrome — Gratis</span></a>
+              </div>
+              <ul class="pfeat">
+                <li>Filtro per durata</li>
+                <li>Nascondi Shorts, consigli e dirette</li>
+                <li>Tema Indigo e modalità chiara/scura</li>
+                <li>12 lingue</li>
+              </ul>
+            </div>
+            <div class="pcard pro">
+              <span class="pbadge">Un pagamento · sblocco permanente</span>
+              <h3>Pro</h3>
+              <p class="pdesc-top">Un pagamento, sblocco permanente</p>
+              <div class="pamt">US$9.99 <small>una tantum</small></div>
+              <p class="pdesc">
+                Filtra meglio, disponi liberamente le schede.
+              </p>
+              <div class="pbtn">
+                <button type="button" class="btn btn-primary" data-open-pro="">
+                  Passa a Pro nell’estensione
+                </button>
+              </div>
+              <p class="pnote">
+                Dopo l’installazione, apri Account e Pro, accedi e acquista. Nessun abbonamento o rinnovo automatico.
+              </p>
+              <ul class="pfeat">
+                <li>Tutto il piano Gratis</li>
+                <li>Filtri per data e visualizzazioni</li>
+                <li>Regole per parole chiave e canali</li>
+                <li>Blocco rapido e gruppi preimpostati</li>
+                <li>Nascondi annunci della pagina</li>
+                <li>Due layout e barra laterale dal vivo</li>
+                <li>Importa / esporta impostazioni</li>
+                <li>Temi Teal e Amber</li>
+              </ul>
+            </div>
+          </div>
+          <details class="comparison lp-shell">
+            <summary>Confronto completo Gratis e Pro (19 funzioni)</summary>
+            <div class="comparison-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Funzione</th>
+                    <th scope="col">Gratis</th>
+                    <th scope="col">Pro</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-body">
+                  <!-- site-comparison:start -->
+                  <tr><th scope="row">Scegli una durata o limiti personalizzati.</th><td class="yes" aria-label="Incluso">✓</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Nascondi Shorts</th><td class="yes" aria-label="Incluso">✓</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Nascondi consigli «Più pertinenti»</th><td class="yes" aria-label="Incluso">✓</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Nascondi dirette</th><td class="yes" aria-label="Incluso">✓</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Visualizza video recenti o un intervallo di date.</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Imposta un minimo e un massimo di visualizzazioni.</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Includi o escludi per titolo o nome del canale.</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Supporta testo contenuto, corrispondenza esatta, parola intera e maiuscole. Aggiungi regole dall’icona di blocco sulla scheda.</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Blocco rapido e gruppi preimpostati</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Preimpostazioni personalizzate</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Nascondi annunci della pagina</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Due layout e barra laterale dal vivo</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Anteprima dal vivo</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Importa / esporta impostazioni</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Tema Indigo e modalità chiara/scura</th><td class="yes" aria-label="Incluso">✓</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Temi Teal e Amber</th><td class="no" aria-label="Non incluso">—</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Chiaro / scuro / sistema</th><td class="yes" aria-label="Incluso">✓</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">12 lingue</th><td class="yes" aria-label="Incluso">✓</td><td class="yes" aria-label="Incluso">✓</td></tr>
+                  <tr><th scope="row">Interruttore, ambiti e salvataggio automatico</th><td class="yes" aria-label="Incluso">✓</td><td class="yes" aria-label="Incluso">✓</td></tr>
+    <!-- site-comparison:end -->
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="faq" class="faq lp-shell">
+        <h2>Quello che potresti voler sapere.</h2>
+        <details open="">
+          <summary>Posso continuare con la versione gratuita?</summary>
+          <p>
+            Sì. Durata, Shorts, consigli, dirette, tema base e lingue sono gratuiti.
+          </p>
+        </details>
+        <details>
+          <summary>Pro è un abbonamento?</summary>
+          <p>
+            No. Un pagamento sblocca per sempre le funzioni Pro elencate all’acquisto. Nessun rinnovo automatico.
+          </p>
+        </details>
+        <details>
+          <summary>Quali pagine supportano i layout personalizzati?</summary>
+          <p>
+            Iscrizioni e video dei canali YouTube. Ogni contesto salva il suo layout e puoi attivarli entrambi.
+          </p>
+        </details>
+        <details>
+          <summary>Devo aggiornare o salvare?</summary>
+          <p>
+            Le modifiche si salvano e applicano dal vivo sui contesti attivi e le pagine supportate.
+          </p>
+        </details>
+        <details>
+          <summary>Salta tutti gli annunci YouTube?</summary>
+          <p>
+            Non possiamo garantirlo. Pro nasconde annunci di pagina riconoscibili, non tutti gli annunci nei video.
+          </p>
+        </details>
+        <details>
+          <summary>Le regole si sincronizzano tra dispositivi?</summary>
+          <p>
+            No. Regole e layout restano locali. Pro consente copie e migrazioni manuali tramite importazione/esportazione.
+          </p>
+        </details>
+        <details>
+          <summary>Devo accedere a YouTube?</summary>
+          <p>
+            Non serve un’autorizzazione aggiuntiva. La pagina Iscrizioni può richiedere l’accesso a YouTube. Acquisto e verifica Pro richiedono un account TidyTube.
+          </p>
+        </details>
+        <details>
+          <summary>Perché alcuni video non sono stati filtrati?</summary>
+          <p>
+            Controlla interruttore, ambito e condizioni. Dati mancanti o modifiche alle pagine possono influire sul rilevamento.
+          </p>
+        </details>
+      </section>
+      <section class="finalcta lp-shell">
+        <div>
+          <p class="eyebrow">Quando vuoi</p>
+          <h2>YouTube come piace a te.</h2>
+          <p>Inizia gratis, sblocca Pro se ne hai bisogno.</p>
+        </div>
+        <a class="lp-chrome" style="font-size: 13px; padding: 12px 18px" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt=""><span>Aggiungi a Chrome — Gratis</span></a>
+      </section>
+    </main>
+    <footer class="lp-footer lp-shell">
+      <div class="fl">
+        <div class="lp-brand" style="font-size: 15px">
+          <img src="../images/logo.png" alt="" style="width: 24px; height: 24px"><span>TidyTube</span>
+        </div>
+        <nav class="flnav">
+          <a href="#steps">Aiuto</a><a href="../guide/" hreflang="en" data-site-text="guide">Guida (in inglese)</a><a href="https://github.com/leozheng0729/source/issues" target="_blank" rel="noopener noreferrer">Contatta l’assistenza</a><button type="button" data-policy="privacy">Privacy</button><button type="button" data-policy="terms">Condizioni d’uso</button><button type="button" data-policy="refund">Rimborsi</button>
+        </nav>
+      </div>
+      <nav class="site-languages" id="site-languages" aria-label="Lingua">
+        <!-- site-languages:start -->
+        <a href="../" data-locale="en" lang="en" hreflang="en">English</a>
+        <a href="../de/" data-locale="de" lang="de" hreflang="de">Deutsch</a>
+        <a href="../nl/" data-locale="nl" lang="nl" hreflang="nl">Nederlands</a>
+        <a href="../es/" data-locale="es" lang="es" hreflang="es">Español</a>
+        <a href="../fr/" data-locale="fr" lang="fr" hreflang="fr">Français</a>
+        <a href="../it/" data-locale="it" lang="it" hreflang="it" aria-current="page">Italiano</a>
+        <a href="../pl/" data-locale="pl" lang="pl" hreflang="pl">Polski</a>
+        <a href="../ru/" data-locale="ru" lang="ru" hreflang="ru">Русский</a>
+        <a href="../zh-hans/" data-locale="zh_CN" lang="zh-Hans" hreflang="zh-Hans">中文（中国）</a>
+        <a href="../zh-hant/" data-locale="zh_TW" lang="zh-Hant" hreflang="zh-Hant">中文（台灣）</a>
+        <a href="../ja/" data-locale="ja" lang="ja" hreflang="ja">日本語</a>
+        <a href="../ko/" data-locale="ko" lang="ko" hreflang="ko">한국어</a>
+    <!-- site-languages:end -->
+      </nav>
+      <p class="disc">
+        TidyTube è un’estensione indipendente, senza affiliazione o approvazione di YouTube o Google. YouTube è un marchio di Google LLC.
+      </p>
+    </footer>
+    <dialog id="pro-modal" class="site-dialog" aria-labelledby="pro-modal-title">
+      <button class="dialog-close" type="button" data-close-modal="" aria-label="Chiudi">
+        ×
+      </button>
+      <h2 id="pro-modal-title" tabindex="-1">
+        Passa a Pro nell’estensione
+      </h2>
+      <p>Installa TidyTube e segui questi passaggi:</p>
+      <ol class="upgrade-steps">
+        <li>
+          <strong>Installa l’estensione</strong>
+          <p>
+            Aggiungi TidyTube dal Chrome Web Store e fissalo alla barra.
+          </p>
+        </li>
+        <li>
+          <strong>Apri Account e Pro</strong>
+          <p>
+            Su una pagina supportata, apri l’icona e poi Account e Pro.
+          </p>
+        </li>
+        <li>
+          <strong>Accedi e acquista</strong>
+          <p>
+            Accedi a TidyTube e paga US$9.99 una volta per sbloccare Pro per sempre.
+          </p>
+        </li>
+      </ol>
+      <a class="btn btn-primary btn-block" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" width="16" height="16" alt=""><span>Aggiungi a Chrome — Gratis</span></a>
+    </dialog>
+    <dialog id="policy-dialog" class="site-dialog" aria-labelledby="policy-title">
+      <button class="dialog-close" type="button" data-close-modal="" aria-label="Chiudi">
+        ×
+      </button>
+      <h2 id="policy-title" tabindex="-1"></h2>
+      <p id="policy-copy"></p>
+      <a href="https://github.com/leozheng0729/source/issues" target="_blank" rel="noopener noreferrer">Contatta l’assistenza</a>
+    </dialog>
+    <!-- site-settings:start -->
+    <script type="application/json" id="site-settings">{"language":"Lingua","close":"Chiudi","policies":{"privacy":["Privacy","Regole e layout restano locali. Accesso e verifica usano servizi online; Stripe gestisce il pagamento. Questo riepilogo non sostituisce l’informativa completa. Contatta lo sviluppatore."],"terms":["Condizioni d’uso","TidyTube è indipendente per pagine supportate. Le modifiche YouTube possono influire sulle funzioni. Pro è un acquisto unico delle funzioni indicate senza rinnovo. Chiedi allo sviluppatore i termini completi."],"refund":["Rimborsi","Conferma le condizioni di rimborso con lo sviluppatore. Nessun periodo preciso è promesso. Fornisci ordine ed e-mail d’acquisto, mai password o carta completa."]}}</script>
+    <!-- site-settings:end -->
+    <script defer="" src="../script.js"></script>
+  
+
+</body></html>

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ja" data-site-locale="ja"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TidyTube – YouTube の動画を絞り込み、Shorts を非表示に</title>
+    <meta name="description" content="TidyTube は Chrome 拡張機能です。 Shorts を非表示にし、動画の長さで絞り込み。Pro ではキーワード、チャンネル、公開日、再生回数で絞り込み、登録チャンネルとチャンネル動画のカードも調整できます。">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <!-- site-metadata:start -->
+      <link rel="canonical" href="https://tidytube.online/ja/">
+      <link rel="alternate" hreflang="en" href="https://tidytube.online/">
+      <link rel="alternate" hreflang="de" href="https://tidytube.online/de/">
+      <link rel="alternate" hreflang="nl" href="https://tidytube.online/nl/">
+      <link rel="alternate" hreflang="es" href="https://tidytube.online/es/">
+      <link rel="alternate" hreflang="fr" href="https://tidytube.online/fr/">
+      <link rel="alternate" hreflang="it" href="https://tidytube.online/it/">
+      <link rel="alternate" hreflang="pl" href="https://tidytube.online/pl/">
+      <link rel="alternate" hreflang="ru" href="https://tidytube.online/ru/">
+      <link rel="alternate" hreflang="zh-Hans" href="https://tidytube.online/zh-hans/">
+      <link rel="alternate" hreflang="zh-Hant" href="https://tidytube.online/zh-hant/">
+      <link rel="alternate" hreflang="ja" href="https://tidytube.online/ja/">
+      <link rel="alternate" hreflang="ko" href="https://tidytube.online/ko/">
+      <link rel="alternate" hreflang="x-default" href="https://tidytube.online/">
+      <link rel="alternate" type="text/plain" title="TidyTube product facts" href="https://tidytube.online/llms.txt">
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="TidyTube">
+      <meta property="og:locale" content="ja_JP">
+      <meta property="og:url" content="https://tidytube.online/ja/">
+      <meta property="og:title" content="TidyTube – YouTube の動画を絞り込み、Shorts を非表示に">
+      <meta property="og:description" content="TidyTube は Chrome 拡張機能です。 Shorts を非表示にし、動画の長さで絞り込み。Pro ではキーワード、チャンネル、公開日、再生回数で絞り込み、登録チャンネルとチャンネル動画のカードも調整できます。">
+      <meta property="og:image" content="https://tidytube.online/images/social-preview.jpg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="675">
+      <meta property="og:image:alt" content="2 つのレイアウトとリアルタイムサイドバー">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="TidyTube – YouTube の動画を絞り込み、Shorts を非表示に">
+      <meta name="twitter:description" content="TidyTube は Chrome 拡張機能です。 Shorts を非表示にし、動画の長さで絞り込み。Pro ではキーワード、チャンネル、公開日、再生回数で絞り込み、登録チャンネルとチャンネル動画のカードも調整できます。">
+      <meta name="twitter:image" content="https://tidytube.online/images/social-preview.jpg">
+      <meta name="twitter:image:alt" content="2 つのレイアウトとリアルタイムサイドバー">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://tidytube.online/#extension","name":"TidyTube - YouTube Video Filter, Hide Shorts & Custom Layout","alternateName":"TidyTube","applicationCategory":"BrowserApplication","applicationSubCategory":"Chrome extension","softwareRequirements":"Google Chrome (desktop)","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"TidyTube は Chrome 拡張機能です。 Shorts を非表示にし、動画の長さで絞り込み。Pro ではキーワード、チャンネル、公開日、再生回数で絞り込み、登録チャンネルとチャンネル動画のカードも調整できます。","url":"https://tidytube.online/","mainEntityOfPage":"https://tidytube.online/ja/","inLanguage":["en","de","nl","es","fr","it","pl","ru","zh-Hans","zh-Hant","ja","ko"],"sameAs":["https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc"],"installUrl":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc","downloadUrl":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc","image":"https://tidytube.online/images/social-preview.jpg","screenshot":"https://tidytube.online/images/ui-layout-scene.png","softwareHelp":{"@type":"CreativeWork","url":"https://tidytube.online/guide/","inLanguage":"en"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc"},{"@type":"Offer","name":"Pro — one-time payment","price":"9.99","priceCurrency":"USD","url":"https://tidytube.online/ja/#price"}]}</script>
+    <!-- site-metadata:end -->
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body class="lp">
+    <a class="skip-link" href="#top">本文へ移動</a>
+    <header class="lp-header lp-shell">
+      <a class="lp-brand" href="#top" aria-label="TidyTube home"><img src="../images/logo.png" alt=""><span>TidyTube</span></a>
+      <nav class="lp-nav">
+        <a href="#features">機能</a><a href="#layout">カードレイアウト</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
+      </nav>
+      <div class="lp-hact">
+        <div class="lp-language">
+          <button id="language-trigger" class="language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu" hidden="">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>
+            </svg>
+            <span id="language-current">日本語</span>
+            <svg class="language-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5"></path>
+            </svg>
+          </button>
+          <div id="language-menu" class="language-menu" role="listbox" aria-label="言語" hidden=""></div>
+        </div>
+        <a class="lp-chrome" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt=""><span>Chrome に追加</span></a>
+      </div>
+    </header>
+    <main id="top">
+      <section class="lp-hero lp-shell">
+        <div>
+          <p class="eyebrow">すっきりした YouTube のために</p>
+          <h1 data-site-text="hero">YouTube の動画を絞り込み、Shorts を非表示に</h1>
+          <p class="lead">
+            <span data-site-text="intro">TidyTube は Chrome 拡張機能です。</span>
+            <span>Shorts を非表示にし、動画の長さで絞り込み。Pro ではキーワード、チャンネル、公開日、再生回数で絞り込み、登録チャンネルとチャンネル動画のカードも調整できます。</span>
+          </p>
+          <div class="lp-hero-actions">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt="" style="width: 16px; height: 16px"><span>Chrome に追加 — 無料</span></a>
+            <a class="lp-secbtn" href="#layout">実際の画面を見る</a>
+          </div>
+          <div class="trust">
+            <span>基本機能はずっと無料</span><span>Pro は買い切り</span><span>ルールはローカル保存</span>
+          </div>
+        </div>
+        <div class="cmp">
+          <div class="cmp-bar">
+            <span class="lbl">調整後 · 自分のルールとレイアウト</span><span class="bge">リアルタイムプレビュー</span>
+          </div>
+          <div class="cmp-stage">
+            <img src="../images/ui-layout-scene.png" width="1764" height="1626" fetchpriority="high" alt="2 つのレイアウトとリアルタイムサイドバー" data-site-alt="hero">
+          </div>
+          <div class="cmp-cap">
+            表示例です。結果はページや設定により異なります
+          </div>
+        </div>
+      </section>
+      <section id="features" class="lp-split lp-shell">
+        <div class="split-c">
+          <p class="eyebrow">コンテンツを非表示</p>
+          <h2>見たくないものを、<br>邪魔にならないように。</h2>
+          <p class="sec-lead">
+            不要な表示を隠し、適用範囲を選べます。
+          </p>
+          <ul class="check">
+            <li>
+              <strong>Shorts を非表示</strong><span>ショート動画の入口とカードを減らします。</span>
+            </li>
+            <li>
+              <strong>「最も関連性が高い」おすすめを非表示</strong><span>対応ページの該当モジュールを隠します。</span>
+            </li>
+            <li>
+              <strong>ライブ配信を非表示</strong><span>ライブを見たくないときに一覧を整理します。</span>
+            </li>
+            <li>
+              <strong>ページ広告を非表示 <span class="pill pill-pro">Pro</span></strong><span>認識できるページ内広告要素を隠します。</span>
+            </li>
+          </ul>
+          <p class="fine">
+            各項目はオフ、登録チャンネルのみ、サイト全体の対応範囲から選べます。
+          </p>
+        </div>
+        <div class="split-img popup-visual">
+          <img src="../images/ui-popup-view.png" alt="コンテンツを非表示" width="664" height="1272" loading="lazy" data-site-alt="hiding">
+        </div>
+      </section>
+      <section id="filters" class="lp-split lp-split-rev lp-shell" style="border-top: 1px solid var(--line)">
+        <div class="split-c">
+          <p class="eyebrow">動画フィルター</p>
+          <h2>絞り込み条件はあなた次第。</h2>
+          <p class="sec-lead">
+            視聴目的に合わせ、探す手間を減らします。
+          </p>
+          <ul class="check">
+            <li>
+              <strong>動画の長さ <span class="pill pill-free">無料</span></strong><span>よく使う長さや独自の最短・最長時間を指定。</span>
+            </li>
+            <li>
+              <strong>公開日 <span class="pill pill-pro">Pro</span></strong><span>最近の動画や指定期間の動画を表示。</span>
+            </li>
+            <li>
+              <strong>再生回数 <span class="pill pill-pro">Pro</span></strong><span>再生回数の下限と上限を設定。</span>
+            </li>
+            <li>
+              <strong>キーワードとチャンネル
+                <span class="pill pill-pro">Pro</span></strong><span>タイトルやチャンネル名で含める・除外する条件を指定。</span>
+            </li>
+          </ul>
+          <p class="fine">
+            部分一致、完全一致、単語一致、大文字小文字の区別に対応。カードのブロックアイコンからルールも追加できます。
+          </p>
+        </div>
+        <div class="split-img popup-visual">
+          <img src="../images/ui-popup-filters.png" alt="動画フィルター" width="664" height="1790" loading="lazy" data-site-alt="filters">
+        </div>
+      </section>
+      <section id="layout" class="layout-band">
+        <div class="lp-shell">
+          <div class="center">
+            <p class="eyebrow">カードレイアウト · 主な機能</p>
+            <h2>絞り込みだけでなく、一覧も見やすく。</h2>
+            <p class="sec-lead">
+              登録チャンネルとチャンネル動画を個別に設定。今のページでサイドバーを開き、見ながら調整できます。
+            </p>
+            <div class="tagrow">
+              <span class="ftag pro">Pro 限定</span><span class="ftag">2 つの場面を個別設定</span><span class="ftag">リアルタイムプレビュー</span><span class="ftag">自動保存</span>
+            </div>
+          </div>
+          <div class="layout-visual">
+            <img src="../images/ui-layout-scene.png" width="1764" height="1626" loading="lazy" alt="カードレイアウト">
+          </div>
+          <div class="groups">
+            <div class="gcard">
+              <span class="gi">01</span>
+              <h3>レイアウトと情報</h3>
+              <p>
+                サムネイル位置、アバター、情報行、メニューの表示を調整。
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">02</span>
+              <h3>サイズと間隔</h3>
+              <p>
+                コンパクト・標準・ゆったりを選び、幅、サムネイル、間隔を調整。
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">03</span>
+              <h3>文字と説明</h3>
+              <p>
+                タイトル、チャンネル名、時間、説明の文字サイズや行数を調整。
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">04</span>
+              <h3>文字色</h3>
+              <p>色を指定するか、ページに合わせて戻します。</p>
+            </div>
+          </div>
+          <p class="fine center">
+            対象の場面を有効にすると、対応ページへすぐに反映されます。別途保存は不要です。
+          </p>
+        </div>
+      </section>
+      <section id="personalize" class="lp-split lp-shell">
+        <div class="split-c">
+          <p class="eyebrow">プリセットとカスタマイズ</p>
+          <h2>よく使うルールを残して、<br>毎回やり直さずに。</h2>
+          <ul class="check">
+            <li>
+              <strong>独自のプリセット
+                <span class="pill pill-pro">Pro</span></strong><span>キーワードやチャンネルをグループで保存し、必要に応じて追加。</span>
+            </li>
+            <li>
+              <strong>設定のインポート／エクスポート
+                <span class="pill pill-pro">Pro</span></strong><span>設定をバックアップ、または別のブラウザーへ手動で移行。</span>
+            </li>
+            <li>
+              <strong>テーマと外観</strong><span>Indigo は無料。Pro で Teal と Amber を解放。ライト、ダーク、システム連動はすべて無料。</span>
+            </li>
+            <li>
+              <strong>12 言語</strong><span>初回はブラウザーの言語と地域に合わせ、手動でも変更可能。</span>
+            </li>
+          </ul>
+          <p class="fine">
+            Deutsch · English · Nederlands · español · français · italiano · polski · русский · Chinese (Simplified) · Chinese (Traditional) · Japanese · 한국어
+          </p>
+        </div>
+        <div class="split-img">
+          <img src="../images/ui-themes.png" width="1764" height="1384" loading="lazy" alt="テーマと外観">
+        </div>
+      </section>
+      <section id="steps" class="steps lp-shell" style="border-top: 1px solid var(--line)">
+        <div>
+          <p class="eyebrow">使い方</p>
+          <h2>小さな調整から始めよう。</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step">
+            <span class="sn">01</span>
+            <h3>TidyTube をインストール</h3>
+            <p>
+              Chrome ウェブストアから追加し、ツールバーに固定。
+            </p>
+          </div>
+          <div class="step">
+            <span class="sn">02</span>
+            <h3>YouTube を開く</h3>
+            <p>対応する YouTube ページで拡張機能アイコンをクリック。</p>
+          </div>
+          <div class="step">
+            <span class="sn">03</span>
+            <h3>表示またはフィルターを選択</h3>
+            <p>
+              時間フィルターや非表示を無料で試し、必要なら Pro へ。
+            </p>
+          </div>
+          <div class="step">
+            <span class="sn">04</span>
+            <h3>視聴を続ける</h3>
+            <p>
+              設定は自動保存され、指定範囲ですぐに反映。
+            </p>
+          </div>
+        </div>
+        <p class="fine center">
+          拡張機能アイコンは対応する YouTube ページでのみ有効です。
+        </p>
+      </section>
+      <section id="price" class="price-band">
+        <div class="lp-shell">
+          <div class="center">
+            <p class="eyebrow">料金</p>
+            <h2>基本は無料。もっと自由に、買い切りで。</h2>
+          </div>
+          <div class="price-grid">
+            <div class="pcard">
+              <h3>無料</h3>
+              <p class="pdesc-top">基本機能はずっと無料</p>
+              <div class="pamt">US$0</div>
+              <p class="pdesc">
+                時間フィルターとコンテンツ非表示から。
+              </p>
+              <div class="pbtn">
+                <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt="" style="width: 16px; height: 16px"><span>Chrome に追加 — 無料</span></a>
+              </div>
+              <ul class="pfeat">
+                <li>時間フィルター</li>
+                <li>Shorts、おすすめ、ライブの非表示</li>
+                <li>Indigo と明暗モード</li>
+                <li>12 言語</li>
+              </ul>
+            </div>
+            <div class="pcard pro">
+              <span class="pbadge">1 回の支払いで永久解放</span>
+              <h3>Pro</h3>
+              <p class="pdesc-top">買い切りで永久解放</p>
+              <div class="pamt">US$9.99 <small>買い切り</small></div>
+              <p class="pdesc">
+                もっと細かく絞り、カードを自由に。
+              </p>
+              <div class="pbtn">
+                <button type="button" class="btn btn-primary" data-open-pro="">
+                  拡張機能で Pro を購入
+                </button>
+              </div>
+              <p class="pnote">
+                インストール後、アカウントと Pro を開き、ログインして購入。定期購読・自動更新なし。
+              </p>
+              <ul class="pfeat">
+                <li>無料版の全機能</li>
+                <li>公開日と再生回数のフィルター</li>
+                <li>キーワードとチャンネルのルール</li>
+                <li>クイックブロックとプリセット</li>
+                <li>ページ広告の非表示</li>
+                <li>2 つのレイアウトとリアルタイムサイドバー</li>
+                <li>設定のインポート／エクスポート</li>
+                <li>Teal と Amber テーマ</li>
+              </ul>
+            </div>
+          </div>
+          <details class="comparison lp-shell">
+            <summary>無料版と Pro の全 19 機能を比較</summary>
+            <div class="comparison-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">機能</th>
+                    <th scope="col">無料</th>
+                    <th scope="col">Pro</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-body">
+                  <!-- site-comparison:start -->
+                  <tr><th scope="row">よく使う長さや独自の最短・最長時間を指定。</th><td class="yes" aria-label="含まれる">✓</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">Shorts を非表示</th><td class="yes" aria-label="含まれる">✓</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">「最も関連性が高い」おすすめを非表示</th><td class="yes" aria-label="含まれる">✓</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">ライブ配信を非表示</th><td class="yes" aria-label="含まれる">✓</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">最近の動画や指定期間の動画を表示。</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">再生回数の下限と上限を設定。</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">タイトルやチャンネル名で含める・除外する条件を指定。</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">部分一致、完全一致、単語一致、大文字小文字の区別に対応。カードのブロックアイコンからルールも追加できます。</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">クイックブロックとプリセット</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">独自のプリセット</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">ページ広告を非表示</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">2 つのレイアウトとリアルタイムサイドバー</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">リアルタイムプレビュー</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">設定のインポート／エクスポート</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">Indigo と明暗モード</th><td class="yes" aria-label="含まれる">✓</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">Teal と Amber テーマ</th><td class="no" aria-label="含まれない">—</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">ライト／ダーク／システム</th><td class="yes" aria-label="含まれる">✓</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">12 言語</th><td class="yes" aria-label="含まれる">✓</td><td class="yes" aria-label="含まれる">✓</td></tr>
+                  <tr><th scope="row">総合スイッチ、適用範囲、自動保存</th><td class="yes" aria-label="含まれる">✓</td><td class="yes" aria-label="含まれる">✓</td></tr>
+    <!-- site-comparison:end -->
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="faq" class="faq lp-shell">
+        <h2>よくある質問。</h2>
+        <details open="">
+          <summary>無料版はずっと使えますか？</summary>
+          <p>
+            はい。時間、Shorts、おすすめ、ライブの非表示、基本テーマと言語設定は無料です。
+          </p>
+        </details>
+        <details>
+          <summary>Pro は定期購読ですか？</summary>
+          <p>
+            いいえ。1 回の支払いで購入時に記載された Pro 機能を永久解放。自動更新はありません。
+          </p>
+        </details>
+        <details>
+          <summary>どのページでカードを調整できますか？</summary>
+          <p>
+            YouTube の登録チャンネルとチャンネル動画のページです。個別に保存し、両方を有効にできます。
+          </p>
+        </details>
+        <details>
+          <summary>変更後に更新や保存は必要ですか？</summary>
+          <p>
+            自動保存され、有効な場面の対応ページへリアルタイムに反映されます。
+          </p>
+        </details>
+        <details>
+          <summary>YouTube の広告をすべてスキップできますか？</summary>
+          <p>
+            保証できません。Pro は認識できるページ広告を隠しますが、すべての動画広告を除去するものではありません。
+          </p>
+        </details>
+        <details>
+          <summary>ルールは端末間で同期されますか？</summary>
+          <p>
+            いいえ。ルールとレイアウトはローカル保存です。Pro のインポート／エクスポートで手動移行できます。
+          </p>
+        </details>
+        <details>
+          <summary>YouTube へのログインは必要ですか？</summary>
+          <p>
+            追加の YouTube 認証は不要です。ただし登録チャンネルページ自体はログインが必要な場合があります。Pro の購入と確認は TidyTube アカウントが必要です。
+          </p>
+        </details>
+        <details>
+          <summary>一部の動画が絞り込まれないのはなぜですか？</summary>
+          <p>
+            総合スイッチ、範囲、条件を確認してください。情報不足やページ構造の変更も影響します。
+          </p>
+        </details>
+      </section>
+      <section class="finalcta lp-shell">
+        <div>
+          <p class="eyebrow">いつでも始められる</p>
+          <h2>あなたの見方に合った YouTube へ。</h2>
+          <p>まず無料で、必要に応じて Pro を解放。</p>
+        </div>
+        <a class="lp-chrome" style="font-size: 13px; padding: 12px 18px" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt=""><span>Chrome に追加 — 無料</span></a>
+      </section>
+    </main>
+    <footer class="lp-footer lp-shell">
+      <div class="fl">
+        <div class="lp-brand" style="font-size: 15px">
+          <img src="../images/logo.png" alt="" style="width: 24px; height: 24px"><span>TidyTube</span>
+        </div>
+        <nav class="flnav">
+          <a href="#steps">ヘルプ</a><a href="../guide/" hreflang="en" data-site-text="guide">使い方ガイド（英語）</a><a href="https://github.com/leozheng0729/source/issues" target="_blank" rel="noopener noreferrer">サポートに連絡</a><button type="button" data-policy="privacy">プライバシー</button><button type="button" data-policy="terms">利用規約</button><button type="button" data-policy="refund">返金について</button>
+        </nav>
+      </div>
+      <nav class="site-languages" id="site-languages" aria-label="言語">
+        <!-- site-languages:start -->
+        <a href="../" data-locale="en" lang="en" hreflang="en">English</a>
+        <a href="../de/" data-locale="de" lang="de" hreflang="de">Deutsch</a>
+        <a href="../nl/" data-locale="nl" lang="nl" hreflang="nl">Nederlands</a>
+        <a href="../es/" data-locale="es" lang="es" hreflang="es">Español</a>
+        <a href="../fr/" data-locale="fr" lang="fr" hreflang="fr">Français</a>
+        <a href="../it/" data-locale="it" lang="it" hreflang="it">Italiano</a>
+        <a href="../pl/" data-locale="pl" lang="pl" hreflang="pl">Polski</a>
+        <a href="../ru/" data-locale="ru" lang="ru" hreflang="ru">Русский</a>
+        <a href="../zh-hans/" data-locale="zh_CN" lang="zh-Hans" hreflang="zh-Hans">中文（中国）</a>
+        <a href="../zh-hant/" data-locale="zh_TW" lang="zh-Hant" hreflang="zh-Hant">中文（台灣）</a>
+        <a href="../ja/" data-locale="ja" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+        <a href="../ko/" data-locale="ko" lang="ko" hreflang="ko">한국어</a>
+    <!-- site-languages:end -->
+      </nav>
+      <p class="disc">
+        TidyTube は独立した拡張機能で、YouTube や Google との提携・推奨関係はありません。YouTube は Google LLC の商標です。
+      </p>
+    </footer>
+    <dialog id="pro-modal" class="site-dialog" aria-labelledby="pro-modal-title">
+      <button class="dialog-close" type="button" data-close-modal="" aria-label="閉じる">
+        ×
+      </button>
+      <h2 id="pro-modal-title" tabindex="-1">
+        拡張機能で Pro を購入
+      </h2>
+      <p>TidyTube をインストールして、次の手順へ：</p>
+      <ol class="upgrade-steps">
+        <li>
+          <strong>拡張機能をインストール</strong>
+          <p>
+            Chrome ウェブストアから追加し、ツールバーに固定。
+          </p>
+        </li>
+        <li>
+          <strong>アカウントと Pro を開く</strong>
+          <p>
+            対応ページで拡張機能アイコンからアカウントと Pro を開きます。
+          </p>
+        </li>
+        <li>
+          <strong>ログインして購入</strong>
+          <p>
+            TidyTube にログインし、US$9.99 の 1 回払いで Pro を永久解放。
+          </p>
+        </li>
+      </ol>
+      <a class="btn btn-primary btn-block" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" width="16" height="16" alt=""><span>Chrome に追加 — 無料</span></a>
+    </dialog>
+    <dialog id="policy-dialog" class="site-dialog" aria-labelledby="policy-title">
+      <button class="dialog-close" type="button" data-close-modal="" aria-label="閉じる">
+        ×
+      </button>
+      <h2 id="policy-title" tabindex="-1"></h2>
+      <p id="policy-copy"></p>
+      <a href="https://github.com/leozheng0729/source/issues" target="_blank" rel="noopener noreferrer">サポートに連絡</a>
+    </dialog>
+    <!-- site-settings:start -->
+    <script type="application/json" id="site-settings">{"language":"言語","close":"閉じる","policies":{"privacy":["プライバシー","ルールとレイアウトはローカル保存です。ログインと権限確認はオンライン認証、支払いは Stripe を使います。これは要約であり完全なポリシーではありません。詳細は開発者へお問い合わせください。"],"terms":["利用規約","TidyTube は対応ページ用の独立した拡張機能です。YouTube の変更で機能が影響を受ける場合があります。Pro は記載機能の買い切りで自動更新なし。完全な規約は開発者へ。"],"refund":["返金について","返金条件は開発者に確認してください。特定期限の約束はありません。注文番号と購入メールをご用意ください。パスワードやカード番号全体は送らないでください。"]}}</script>
+    <!-- site-settings:end -->
+    <script defer="" src="../script.js"></script>
+  
+
+</body></html>

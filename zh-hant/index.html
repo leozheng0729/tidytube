@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-Hant" data-site-locale="zh_TW"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TidyTube – 篩選 YouTube 影片並隱藏 Shorts</title>
+    <meta name="description" content="TidyTube 是一款 Chrome 擴充功能。 隱藏 Shorts、依影片長度篩選。Pro 進一步支援關鍵字、頻道、發布時間、觀看次數篩選，以及訂閱和頻道影片卡片自訂。">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <!-- site-metadata:start -->
+      <link rel="canonical" href="https://tidytube.online/zh-hant/">
+      <link rel="alternate" hreflang="en" href="https://tidytube.online/">
+      <link rel="alternate" hreflang="de" href="https://tidytube.online/de/">
+      <link rel="alternate" hreflang="nl" href="https://tidytube.online/nl/">
+      <link rel="alternate" hreflang="es" href="https://tidytube.online/es/">
+      <link rel="alternate" hreflang="fr" href="https://tidytube.online/fr/">
+      <link rel="alternate" hreflang="it" href="https://tidytube.online/it/">
+      <link rel="alternate" hreflang="pl" href="https://tidytube.online/pl/">
+      <link rel="alternate" hreflang="ru" href="https://tidytube.online/ru/">
+      <link rel="alternate" hreflang="zh-Hans" href="https://tidytube.online/zh-hans/">
+      <link rel="alternate" hreflang="zh-Hant" href="https://tidytube.online/zh-hant/">
+      <link rel="alternate" hreflang="ja" href="https://tidytube.online/ja/">
+      <link rel="alternate" hreflang="ko" href="https://tidytube.online/ko/">
+      <link rel="alternate" hreflang="x-default" href="https://tidytube.online/">
+      <link rel="alternate" type="text/plain" title="TidyTube product facts" href="https://tidytube.online/llms.txt">
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="TidyTube">
+      <meta property="og:locale" content="zh_TW">
+      <meta property="og:url" content="https://tidytube.online/zh-hant/">
+      <meta property="og:title" content="TidyTube – 篩選 YouTube 影片並隱藏 Shorts">
+      <meta property="og:description" content="TidyTube 是一款 Chrome 擴充功能。 隱藏 Shorts、依影片長度篩選。Pro 進一步支援關鍵字、頻道、發布時間、觀看次數篩選，以及訂閱和頻道影片卡片自訂。">
+      <meta property="og:image" content="https://tidytube.online/images/social-preview.jpg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="675">
+      <meta property="og:image:alt" content="雙情境卡片版面與即時側邊欄">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="TidyTube – 篩選 YouTube 影片並隱藏 Shorts">
+      <meta name="twitter:description" content="TidyTube 是一款 Chrome 擴充功能。 隱藏 Shorts、依影片長度篩選。Pro 進一步支援關鍵字、頻道、發布時間、觀看次數篩選，以及訂閱和頻道影片卡片自訂。">
+      <meta name="twitter:image" content="https://tidytube.online/images/social-preview.jpg">
+      <meta name="twitter:image:alt" content="雙情境卡片版面與即時側邊欄">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://tidytube.online/#extension","name":"TidyTube - YouTube Video Filter, Hide Shorts & Custom Layout","alternateName":"TidyTube","applicationCategory":"BrowserApplication","applicationSubCategory":"Chrome extension","softwareRequirements":"Google Chrome (desktop)","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"TidyTube 是一款 Chrome 擴充功能。 隱藏 Shorts、依影片長度篩選。Pro 進一步支援關鍵字、頻道、發布時間、觀看次數篩選，以及訂閱和頻道影片卡片自訂。","url":"https://tidytube.online/","mainEntityOfPage":"https://tidytube.online/zh-hant/","inLanguage":["en","de","nl","es","fr","it","pl","ru","zh-Hans","zh-Hant","ja","ko"],"sameAs":["https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc"],"installUrl":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc","downloadUrl":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc","image":"https://tidytube.online/images/social-preview.jpg","screenshot":"https://tidytube.online/images/ui-layout-scene.png","softwareHelp":{"@type":"CreativeWork","url":"https://tidytube.online/guide/","inLanguage":"en"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc"},{"@type":"Offer","name":"Pro — one-time payment","price":"9.99","priceCurrency":"USD","url":"https://tidytube.online/zh-hant/#price"}]}</script>
+    <!-- site-metadata:end -->
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body class="lp">
+    <a class="skip-link" href="#top">跳至主要內容</a>
+    <header class="lp-header lp-shell">
+      <a class="lp-brand" href="#top" aria-label="TidyTube home"><img src="../images/logo.png" alt=""><span>TidyTube</span></a>
+      <nav class="lp-nav">
+        <a href="#features">功能介紹</a><a href="#layout">卡片版面配置</a><a href="#price">價格</a><a href="#faq">常見問題</a>
+      </nav>
+      <div class="lp-hact">
+        <div class="lp-language">
+          <button id="language-trigger" class="language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu" hidden="">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>
+            </svg>
+            <span id="language-current">中文（台灣）</span>
+            <svg class="language-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5"></path>
+            </svg>
+          </button>
+          <div id="language-menu" class="language-menu" role="listbox" aria-label="語言" hidden=""></div>
+        </div>
+        <a class="lp-chrome" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt=""><span>加到 Chrome</span></a>
+      </div>
+    </header>
+    <main id="top">
+      <section class="lp-hero lp-shell">
+        <div>
+          <p class="eyebrow">為更清爽的 YouTube 而設計</p>
+          <h1 data-site-text="hero">篩選 YouTube 影片並隱藏 Shorts</h1>
+          <p class="lead">
+            <span data-site-text="intro">TidyTube 是一款 Chrome 擴充功能。</span>
+            <span>隱藏 Shorts、依影片長度篩選。Pro 進一步支援關鍵字、頻道、發布時間、觀看次數篩選，以及訂閱和頻道影片卡片自訂。</span>
+          </p>
+          <div class="lp-hero-actions">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt="" style="width: 16px; height: 16px"><span>免費加到 Chrome</span></a>
+            <a class="lp-secbtn" href="#layout">查看實際效果</a>
+          </div>
+          <div class="trust">
+            <span>基本功能永久免費</span><span>Pro 一次付費</span><span>規則儲存於本機</span>
+          </div>
+        </div>
+        <div class="cmp">
+          <div class="cmp-bar">
+            <span class="lbl">調整後 · 依你的規則與版面顯示</span><span class="bge">即時預覽</span>
+          </div>
+          <div class="cmp-stage">
+            <img src="../images/ui-layout-scene.png" width="1764" height="1626" fetchpriority="high" alt="雙情境卡片版面與即時側邊欄" data-site-alt="hero">
+          </div>
+          <div class="cmp-cap">
+            示意效果，實際顯示依頁面與設定而異
+          </div>
+        </div>
+      </section>
+      <section id="features" class="lp-split lp-shell">
+        <div class="split-c">
+          <p class="eyebrow">內容隱藏</p>
+          <h2>讓不想看到的內容，<br>少佔一點位置。</h2>
+          <p class="sec-lead">
+            依需求隱藏干擾項，並選擇生效範圍。
+          </p>
+          <ul class="check">
+            <li>
+              <strong>隱藏 Shorts</strong><span>減少短影片入口與卡片帶來的干擾。</span>
+            </li>
+            <li>
+              <strong>隱藏「最相關」推薦</strong><span>在支援的頁面中隱藏對應推薦模組。</span>
+            </li>
+            <li>
+              <strong>隱藏直播</strong><span>不想看直播時，讓清單更符合瀏覽習慣。</span>
+            </li>
+            <li>
+              <strong>隱藏頁面廣告 <span class="pill pill-pro">Pro</span></strong><span>隱藏可辨識的頁面廣告元素。</span>
+            </li>
+          </ul>
+          <p class="fine">
+            各項可個別關閉，或在訂閱內容、全站支援範圍內生效。
+          </p>
+        </div>
+        <div class="split-img popup-visual">
+          <img src="../images/ui-popup-view.png" alt="內容隱藏" width="664" height="1272" loading="lazy" data-site-alt="hiding">
+        </div>
+      </section>
+      <section id="filters" class="lp-split lp-split-rev lp-shell" style="border-top: 1px solid var(--line)">
+        <div class="split-c">
+          <p class="eyebrow">影片篩選</p>
+          <h2>篩選條件交給你自己。</h2>
+          <p class="sec-lead">
+            依觀看需求設定條件，減少反覆尋找。
+          </p>
+          <ul class="check">
+            <li>
+              <strong>影片長度 <span class="pill pill-free">免費版</span></strong><span>選用常用長度，或自訂最短與最長時間。</span>
+            </li>
+            <li>
+              <strong>發布時間 <span class="pill pill-pro">Pro</span></strong><span>查看最近發布的影片，或指定日期範圍。</span>
+            </li>
+            <li>
+              <strong>觀看次數 <span class="pill pill-pro">Pro</span></strong><span>設定觀看次數上下限。</span>
+            </li>
+            <li>
+              <strong>關鍵字與頻道
+                <span class="pill pill-pro">Pro</span></strong><span>依標題關鍵字或頻道名稱設定包含或排除。</span>
+            </li>
+          </ul>
+          <p class="fine">
+            支援包含文字、完全符合、完整單字符合及區分大小寫。也可透過卡片上的封鎖圖示快速新增規則。
+          </p>
+        </div>
+        <div class="split-img popup-visual">
+          <img src="../images/ui-popup-filters.png" alt="影片篩選" width="664" height="1790" loading="lazy" data-site-alt="filters">
+        </div>
+      </section>
+      <section id="layout" class="layout-band">
+        <div class="lp-shell">
+          <div class="center">
+            <p class="eyebrow">卡片版面 · 重點功能</p>
+            <h2>不只是篩選內容，也讓清單更順眼。</h2>
+            <p class="sec-lead">
+              為訂閱內容與頻道影片分別設定版面；在目前頁面開啟側邊欄，邊調邊看。
+            </p>
+            <div class="tagrow">
+              <span class="ftag pro">Pro 專屬</span><span class="ftag">雙情境獨立設定</span><span class="ftag">即時預覽</span><span class="ftag">自動儲存</span>
+            </div>
+          </div>
+          <div class="layout-visual">
+            <img src="../images/ui-layout-scene.png" width="1764" height="1626" loading="lazy" alt="卡片版面配置">
+          </div>
+          <div class="groups">
+            <div class="gcard">
+              <span class="gi">01</span>
+              <h3>版面與資訊</h3>
+              <p>
+                調整縮圖位置，顯示或隱藏頻道頭像、資訊列及選單。
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">02</span>
+              <h3>尺寸與間距</h3>
+              <p>
+                選擇緊湊、標準或寬鬆版面，調整卡片寬度、縮圖與間距。
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">03</span>
+              <h3>字體與簡介</h3>
+              <p>
+                調整標題、頻道名、長度標籤及簡介字級，以及簡介行數。
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">04</span>
+              <h3>文字色彩</h3>
+              <p>自訂文字色彩，或恢復跟隨頁面。</p>
+            </div>
+          </div>
+          <p class="fine center">
+            啟用對應情境後，修改會立即套用至支援頁面，不需另行儲存。
+          </p>
+        </div>
+      </section>
+      <section id="personalize" class="lp-split lp-shell">
+        <div class="split-c">
+          <p class="eyebrow">預設與個人化</p>
+          <h2>保留常用規則，<br>下次不用重新整理。</h2>
+          <ul class="check">
+            <li>
+              <strong>自訂預設詞
+                <span class="pill pill-pro">Pro</span></strong><span>儲存常用關鍵字與頻道，分組管理，依需求加入規則。</span>
+            </li>
+            <li>
+              <strong>匯入／匯出設定
+                <span class="pill pill-pro">Pro</span></strong><span>備份設定，或手動移轉至其他瀏覽器。</span>
+            </li>
+            <li>
+              <strong>佈景主題與外觀</strong><span>靛藍免費；Pro 解鎖青綠與暖橙。淺色、深色與跟隨系統皆免費。</span>
+            </li>
+            <li>
+              <strong>12 種語言</strong><span>初次使用依瀏覽器語言與地區配對，也可手動切換。</span>
+            </li>
+          </ul>
+          <p class="fine">
+            Deutsch · English · Nederlands · español · français · italiano · polski · русский · Chinese (Simplified) · Chinese (Traditional) · Japanese · 한국어
+          </p>
+        </div>
+        <div class="split-img">
+          <img src="../images/ui-themes.png" width="1764" height="1384" loading="lazy" alt="佈景主題與外觀">
+        </div>
+      </section>
+      <section id="steps" class="steps lp-shell" style="border-top: 1px solid var(--line)">
+        <div>
+          <p class="eyebrow">開始使用</p>
+          <h2>從一次簡單調整開始。</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step">
+            <span class="sn">01</span>
+            <h3>安裝 TidyTube</h3>
+            <p>
+              從 Chrome 線上應用程式商店新增，並固定至工具列。
+            </p>
+          </div>
+          <div class="step">
+            <span class="sn">02</span>
+            <h3>開啟 YouTube</h3>
+            <p>在支援的 YouTube 頁面點選擴充功能圖示。</p>
+          </div>
+          <div class="step">
+            <span class="sn">03</span>
+            <h3>選擇檢視或篩選</h3>
+            <p>
+              先免費體驗長度篩選與內容隱藏，需要更多控制時再開通 Pro。
+            </p>
+          </div>
+          <div class="step">
+            <span class="sn">04</span>
+            <h3>繼續觀看</h3>
+            <p>
+              設定自動儲存，在所選範圍內立即生效。
+            </p>
+          </div>
+        </div>
+        <p class="fine center">
+          圖示僅在支援的 YouTube 頁面啟用。
+        </p>
+      </section>
+      <section id="price" class="price-band">
+        <div class="lp-shell">
+          <div class="center">
+            <p class="eyebrow">價格</p>
+            <h2>基本功能免費，更完整的控制一次解鎖。</h2>
+          </div>
+          <div class="price-grid">
+            <div class="pcard">
+              <h3>免費版</h3>
+              <p class="pdesc-top">基本功能永久免費</p>
+              <div class="pamt">US$0</div>
+              <p class="pdesc">
+                從長度篩選與內容隱藏開始。
+              </p>
+              <div class="pbtn">
+                <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt="" style="width: 16px; height: 16px"><span>免費加到 Chrome</span></a>
+              </div>
+              <ul class="pfeat">
+                <li>長度篩選</li>
+                <li>隱藏 Shorts、推薦與直播</li>
+                <li>靛藍主題與明暗模式</li>
+                <li>12 種語言</li>
+              </ul>
+            </div>
+            <div class="pcard pro">
+              <span class="pbadge">一次付費 · 永久解鎖</span>
+              <h3>Pro</h3>
+              <p class="pdesc-top">一次付費，永久解鎖</p>
+              <div class="pamt">US$9.99 <small>一次性付款</small></div>
+              <p class="pdesc">
+                更精細地篩選影片，更自由地安排卡片。
+              </p>
+              <div class="pbtn">
+                <button type="button" class="btn btn-primary" data-open-pro="">
+                  在擴充功能中開通 Pro
+                </button>
+              </div>
+              <p class="pnote">
+                安裝後開啟帳戶與 Pro，登入並完成購買。無需訂閱，不自動續費。
+              </p>
+              <ul class="pfeat">
+                <li>全部免費功能</li>
+                <li>發布時間與觀看次數篩選</li>
+                <li>關鍵字與頻道規則</li>
+                <li>快速封鎖與預設分組</li>
+                <li>頁面廣告隱藏</li>
+                <li>雙情境卡片版面與即時側邊欄</li>
+                <li>匯入／匯出設定</li>
+                <li>青綠、暖橙主題</li>
+              </ul>
+            </div>
+          </div>
+          <details class="comparison lp-shell">
+            <summary>查看免費版與 Pro 完整比較（19 項）</summary>
+            <div class="comparison-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">功能</th>
+                    <th scope="col">免費版</th>
+                    <th scope="col">Pro</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-body">
+                  <!-- site-comparison:start -->
+                  <tr><th scope="row">選用常用長度，或自訂最短與最長時間。</th><td class="yes" aria-label="已包含">✓</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">隱藏 Shorts</th><td class="yes" aria-label="已包含">✓</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">隱藏「最相關」推薦</th><td class="yes" aria-label="已包含">✓</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">隱藏直播</th><td class="yes" aria-label="已包含">✓</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">查看最近發布的影片，或指定日期範圍。</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">設定觀看次數上下限。</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">依標題關鍵字或頻道名稱設定包含或排除。</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">支援包含文字、完全符合、完整單字符合及區分大小寫。也可透過卡片上的封鎖圖示快速新增規則。</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">快速封鎖與預設分組</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">自訂預設詞</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">隱藏頁面廣告</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">雙情境卡片版面與即時側邊欄</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">即時預覽</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">匯入／匯出設定</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">靛藍主題與明暗模式</th><td class="yes" aria-label="已包含">✓</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">青綠、暖橙主題</th><td class="no" aria-label="未包含">—</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">淺色／深色／跟隨系統</th><td class="yes" aria-label="已包含">✓</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">12 種語言</th><td class="yes" aria-label="已包含">✓</td><td class="yes" aria-label="已包含">✓</td></tr>
+                  <tr><th scope="row">總開關、適用範圍及自動儲存</th><td class="yes" aria-label="已包含">✓</td><td class="yes" aria-label="已包含">✓</td></tr>
+    <!-- site-comparison:end -->
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="faq" class="faq lp-shell">
+        <h2>你可能想知道的事。</h2>
+        <details open="">
+          <summary>免費版可以一直使用嗎？</summary>
+          <p>
+            可以。長度篩選、隱藏 Shorts、推薦與直播，以及基本主題和語言設定皆免費。
+          </p>
+        </details>
+        <details>
+          <summary>Pro 是訂閱制嗎？</summary>
+          <p>
+            不是。一次付費永久解鎖購買時列明的 Pro 功能，不自動續費。
+          </p>
+        </details>
+        <details>
+          <summary>可以調整哪些頁面的卡片？</summary>
+          <p>
+            目前支援 YouTube 訂閱內容與頻道影片頁面。兩種情境獨立儲存，也可同時啟用。
+          </p>
+        </details>
+        <details>
+          <summary>修改後需要重新整理或儲存嗎？</summary>
+          <p>
+            設定自動儲存，並在已啟用情境的支援頁面即時套用。
+          </p>
+        </details>
+        <details>
+          <summary>能跳過所有 YouTube 廣告嗎？</summary>
+          <p>
+            無法保證。Pro 隱藏可辨識的頁面廣告元素，不承諾移除所有影片廣告。
+          </p>
+        </details>
+        <details>
+          <summary>規則會跨裝置同步嗎？</summary>
+          <p>
+            不會。規則與版面儲存於本機。Pro 可透過匯入匯出手動備份與移轉。
+          </p>
+        </details>
+        <details>
+          <summary>需要登入 YouTube 嗎？</summary>
+          <p>
+            不需額外授權 YouTube 帳戶。訂閱頁面本身可能需要登入。購買與驗證 Pro 則需登入 TidyTube 帳戶。
+          </p>
+        </details>
+        <details>
+          <summary>為何部分影片沒有被篩選？</summary>
+          <p>
+            請檢查總開關、範圍與條件。資訊缺漏或頁面結構變更也可能影響辨識。
+          </p>
+        </details>
+      </section>
+      <section class="finalcta lp-shell">
+        <div>
+          <p class="eyebrow">準備好了嗎</p>
+          <h2>讓 YouTube 更貼近你的觀看習慣。</h2>
+          <p>先從免費功能開始，再依需求解鎖 Pro。</p>
+        </div>
+        <a class="lp-chrome" style="font-size: 13px; padding: 12px 18px" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt=""><span>免費加到 Chrome</span></a>
+      </section>
+    </main>
+    <footer class="lp-footer lp-shell">
+      <div class="fl">
+        <div class="lp-brand" style="font-size: 15px">
+          <img src="../images/logo.png" alt="" style="width: 24px; height: 24px"><span>TidyTube</span>
+        </div>
+        <nav class="flnav">
+          <a href="#steps">使用說明</a><a href="../guide/" hreflang="en" data-site-text="guide">使用指南（英文）</a><a href="https://github.com/leozheng0729/source/issues" target="_blank" rel="noopener noreferrer">聯絡支援</a><button type="button" data-policy="privacy">隱私權政策</button><button type="button" data-policy="terms">使用條款</button><button type="button" data-policy="refund">退款政策</button>
+        </nav>
+      </div>
+      <nav class="site-languages" id="site-languages" aria-label="語言">
+        <!-- site-languages:start -->
+        <a href="../" data-locale="en" lang="en" hreflang="en">English</a>
+        <a href="../de/" data-locale="de" lang="de" hreflang="de">Deutsch</a>
+        <a href="../nl/" data-locale="nl" lang="nl" hreflang="nl">Nederlands</a>
+        <a href="../es/" data-locale="es" lang="es" hreflang="es">Español</a>
+        <a href="../fr/" data-locale="fr" lang="fr" hreflang="fr">Français</a>
+        <a href="../it/" data-locale="it" lang="it" hreflang="it">Italiano</a>
+        <a href="../pl/" data-locale="pl" lang="pl" hreflang="pl">Polski</a>
+        <a href="../ru/" data-locale="ru" lang="ru" hreflang="ru">Русский</a>
+        <a href="../zh-hans/" data-locale="zh_CN" lang="zh-Hans" hreflang="zh-Hans">中文（中国）</a>
+        <a href="../zh-hant/" data-locale="zh_TW" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">中文（台灣）</a>
+        <a href="../ja/" data-locale="ja" lang="ja" hreflang="ja">日本語</a>
+        <a href="../ko/" data-locale="ko" lang="ko" hreflang="ko">한국어</a>
+    <!-- site-languages:end -->
+      </nav>
+      <p class="disc">
+        TidyTube 為獨立開發的擴充功能，與 YouTube 或 Google 無隸屬或背書關係。YouTube 是 Google LLC 的商標。
+      </p>
+    </footer>
+    <dialog id="pro-modal" class="site-dialog" aria-labelledby="pro-modal-title">
+      <button class="dialog-close" type="button" data-close-modal="" aria-label="關閉">
+        ×
+      </button>
+      <h2 id="pro-modal-title" tabindex="-1">
+        在擴充功能中開通 Pro
+      </h2>
+      <p>請先安裝 TidyTube，再依下列步驟操作：</p>
+      <ol class="upgrade-steps">
+        <li>
+          <strong>安裝擴充功能</strong>
+          <p>
+            從 Chrome 線上應用程式商店新增 TidyTube 並固定至工具列。
+          </p>
+        </li>
+        <li>
+          <strong>開啟帳戶與 Pro</strong>
+          <p>
+            在支援頁面點選圖示，進入帳戶與 Pro。
+          </p>
+        </li>
+        <li>
+          <strong>登入並購買</strong>
+          <p>
+            登入 TidyTube 帳戶，一次付費 US$9.99 永久解鎖 Pro。
+          </p>
+        </li>
+      </ol>
+      <a class="btn btn-primary btn-block" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" width="16" height="16" alt=""><span>免費加到 Chrome</span></a>
+    </dialog>
+    <dialog id="policy-dialog" class="site-dialog" aria-labelledby="policy-title">
+      <button class="dialog-close" type="button" data-close-modal="" aria-label="關閉">
+        ×
+      </button>
+      <h2 id="policy-title" tabindex="-1"></h2>
+      <p id="policy-copy"></p>
+      <a href="https://github.com/leozheng0729/source/issues" target="_blank" rel="noopener noreferrer">聯絡支援</a>
+    </dialog>
+    <!-- site-settings:start -->
+    <script type="application/json" id="site-settings">{"language":"語言","close":"關閉","policies":{"privacy":["隱私權政策","規則與版面儲存於本機。登入及權益驗證使用線上認證服務，付款由 Stripe 處理。此摘要非完整隱私權政策，請向開發者索取完整政策及資料處理說明。"],"terms":["使用條款","TidyTube 是適用於支援頁面的獨立擴充功能，功能可能受 YouTube 變動影響。Pro 一次購買解鎖購買時列明的功能，不自動續費。完整條款請聯絡開發者。"],"refund":["退款政策","退款條件需向開發者確認，本頁不承諾特定期限。請提供購買信箱及訂單編號，勿傳送密碼或完整信用卡資料。"]}}</script>
+    <!-- site-settings:end -->
+    <script defer="" src="../script.js"></script>
+  
+
+</body></html>

@@ -1,0 +1,20 @@
+# TidyTube
+
+> TidyTube is an independent Chrome extension for filtering supported YouTube video lists, hiding Shorts, and customizing cards on Subscriptions and channel Videos pages.
+
+## Official sources
+
+- [TidyTube website](https://tidytube.online/): Features, supported pages, pricing, and frequently asked questions in 12 languages.
+- [Chrome Web Store listing](https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc): Official install link. Extension ID: `mgfegjcpcmgehngcdaiomljenckdnenc`.
+- [Usage guide](https://tidytube.online/guide/): Steps to hide Shorts, filter by duration, add keyword or channel rules, and customize cards.
+- [Free and Pro comparison](https://tidytube.online/#price): Plan details and one-time Pro price.
+- [Support](https://github.com/leozheng0729/source/issues): Report a problem or ask a product question.
+
+## Product facts
+
+- Free: filter videos by length (including a custom minimum and maximum), hide Shorts, hide recognizable “Most relevant” recommendations and live streams, and choose where these features apply on supported pages.
+- Pro: US$9.99 one time, no subscription or auto-renewal. Adds upload-date, view-count, title keyword and channel-name filters, reusable presets, recognizable page ad hiding, custom card layouts, the live editor, import/export, and more themes.
+- Card layout scope: YouTube Subscriptions and channel Videos pages. Layouts can be set separately and saved automatically.
+- Filtering and layout settings are stored in the local browser. There is no automatic cross-device sync. A TidyTube account is used to purchase and verify Pro.
+- The extension works on supported video lists on www.youtube.com in desktop Chrome. Its filters use information available on video cards; missing metadata and changes to YouTube’s page structure can affect results. It does not filter video transcripts or guarantee that every in-video ad is removed.
+- TidyTube is not affiliated with or endorsed by YouTube or Google.

@@ -1,0 +1,10 @@
+# TidyTube website: publishing and indexing
+
+The canonical public site is `https://tidytube.online/`. Publish this directory at the root of that domain (`/`). `index.html` is the English source and `../assets/locales/pages.json` supplies the other languages. `../scripts/build-landing.cjs` defines locale routes and generates their HTML, reciprocal `hreflang` links, the Free/Pro table, metadata, and `sitemap.xml`.
+
+1. After editing the English page, plan comparison, or translations, run `pnpm --filter ext-video landing:build` at the workspace root and commit the generated pages. `pnpm --filter ext-video landing:check` reports missing or stale output.
+2. Publish this entire directory at `https://tidytube.online/`, including language directories, `guide/`, `images/`, `llms.txt`, and `sitemap.xml`. Confirm the canonical English page, `zh-hans/`, `de/`, and `guide/` return `200` with the correct HTML even with scripting off. Old `?lang=...` links forward users to the static locale URLs when scripting is available.
+3. In a verified Google Search Console URL-prefix property for `https://tidytube.online/`, submit `https://tidytube.online/sitemap.xml`. Submit the same sitemap in Bing Webmaster Tools if the site is verified there. Inspect the important URLs to confirm which canonical URL is selected; indexing and placement are determined by each service.
+4. Review the site's crawler rules at `https://tidytube.online/robots.txt` and consider adding `Sitemap: https://tidytube.online/sitemap.xml` to that file. If AI search visibility is desired, allow the relevant search/indexing crawlers under the site's policy; access for model training is a separate decision.
+
+The site is readable without JavaScript: product facts, the guide, plan comparison, FAQ, and language links are in HTML. `llms.txt` is an optional concise reference with official links. It is not an indexing signal, an access policy, or a guarantee of recommendations. Keep the public facts and price consistent with the Chrome Web Store listing.

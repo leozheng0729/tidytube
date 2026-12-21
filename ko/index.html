@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ko" data-site-locale="ko"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TidyTube – YouTube 동영상을 필터링하고 Shorts 숨기기</title>
+    <meta name="description" content="TidyTube는 Chrome 확장 프로그램입니다. Shorts를 숨기고 길이로 필터링하세요. Pro는 키워드, 채널, 게시일, 조회수 필터와 구독 및 채널 동영상 카드 편집을 제공합니다.">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <!-- site-metadata:start -->
+      <link rel="canonical" href="https://tidytube.online/ko/">
+      <link rel="alternate" hreflang="en" href="https://tidytube.online/">
+      <link rel="alternate" hreflang="de" href="https://tidytube.online/de/">
+      <link rel="alternate" hreflang="nl" href="https://tidytube.online/nl/">
+      <link rel="alternate" hreflang="es" href="https://tidytube.online/es/">
+      <link rel="alternate" hreflang="fr" href="https://tidytube.online/fr/">
+      <link rel="alternate" hreflang="it" href="https://tidytube.online/it/">
+      <link rel="alternate" hreflang="pl" href="https://tidytube.online/pl/">
+      <link rel="alternate" hreflang="ru" href="https://tidytube.online/ru/">
+      <link rel="alternate" hreflang="zh-Hans" href="https://tidytube.online/zh-hans/">
+      <link rel="alternate" hreflang="zh-Hant" href="https://tidytube.online/zh-hant/">
+      <link rel="alternate" hreflang="ja" href="https://tidytube.online/ja/">
+      <link rel="alternate" hreflang="ko" href="https://tidytube.online/ko/">
+      <link rel="alternate" hreflang="x-default" href="https://tidytube.online/">
+      <link rel="alternate" type="text/plain" title="TidyTube product facts" href="https://tidytube.online/llms.txt">
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="TidyTube">
+      <meta property="og:locale" content="ko_KR">
+      <meta property="og:url" content="https://tidytube.online/ko/">
+      <meta property="og:title" content="TidyTube – YouTube 동영상을 필터링하고 Shorts 숨기기">
+      <meta property="og:description" content="TidyTube는 Chrome 확장 프로그램입니다. Shorts를 숨기고 길이로 필터링하세요. Pro는 키워드, 채널, 게시일, 조회수 필터와 구독 및 채널 동영상 카드 편집을 제공합니다.">
+      <meta property="og:image" content="https://tidytube.online/images/social-preview.jpg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="675">
+      <meta property="og:image:alt" content="두 레이아웃과 실시간 사이드바">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="TidyTube – YouTube 동영상을 필터링하고 Shorts 숨기기">
+      <meta name="twitter:description" content="TidyTube는 Chrome 확장 프로그램입니다. Shorts를 숨기고 길이로 필터링하세요. Pro는 키워드, 채널, 게시일, 조회수 필터와 구독 및 채널 동영상 카드 편집을 제공합니다.">
+      <meta name="twitter:image" content="https://tidytube.online/images/social-preview.jpg">
+      <meta name="twitter:image:alt" content="두 레이아웃과 실시간 사이드바">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://tidytube.online/#extension","name":"TidyTube - YouTube Video Filter, Hide Shorts & Custom Layout","alternateName":"TidyTube","applicationCategory":"BrowserApplication","applicationSubCategory":"Chrome extension","softwareRequirements":"Google Chrome (desktop)","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"TidyTube는 Chrome 확장 프로그램입니다. Shorts를 숨기고 길이로 필터링하세요. Pro는 키워드, 채널, 게시일, 조회수 필터와 구독 및 채널 동영상 카드 편집을 제공합니다.","url":"https://tidytube.online/","mainEntityOfPage":"https://tidytube.online/ko/","inLanguage":["en","de","nl","es","fr","it","pl","ru","zh-Hans","zh-Hant","ja","ko"],"sameAs":["https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc"],"installUrl":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc","downloadUrl":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc","image":"https://tidytube.online/images/social-preview.jpg","screenshot":"https://tidytube.online/images/ui-layout-scene.png","softwareHelp":{"@type":"CreativeWork","url":"https://tidytube.online/guide/","inLanguage":"en"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","url":"https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc"},{"@type":"Offer","name":"Pro — one-time payment","price":"9.99","priceCurrency":"USD","url":"https://tidytube.online/ko/#price"}]}</script>
+    <!-- site-metadata:end -->
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body class="lp">
+    <a class="skip-link" href="#top">본문으로 이동</a>
+    <header class="lp-header lp-shell">
+      <a class="lp-brand" href="#top" aria-label="TidyTube home"><img src="../images/logo.png" alt=""><span>TidyTube</span></a>
+      <nav class="lp-nav">
+        <a href="#features">기능</a><a href="#layout">카드 레이아웃</a><a href="#price">요금</a><a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <div class="lp-hact">
+        <div class="lp-language">
+          <button id="language-trigger" class="language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu" hidden="">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path>
+            </svg>
+            <span id="language-current">한국어</span>
+            <svg class="language-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5"></path>
+            </svg>
+          </button>
+          <div id="language-menu" class="language-menu" role="listbox" aria-label="언어" hidden=""></div>
+        </div>
+        <a class="lp-chrome" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt=""><span>Chrome에 추가</span></a>
+      </div>
+    </header>
+    <main id="top">
+      <section class="lp-hero lp-shell">
+        <div>
+          <p class="eyebrow">더 깔끔한 YouTube를 위해</p>
+          <h1 data-site-text="hero">YouTube 동영상을 필터링하고 Shorts 숨기기</h1>
+          <p class="lead">
+            <span data-site-text="intro">TidyTube는 Chrome 확장 프로그램입니다.</span>
+            <span>Shorts를 숨기고 길이로 필터링하세요. Pro는 키워드, 채널, 게시일, 조회수 필터와 구독 및 채널 동영상 카드 편집을 제공합니다.</span>
+          </p>
+          <div class="lp-hero-actions">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt="" style="width: 16px; height: 16px"><span>Chrome에 무료로 추가</span></a>
+            <a class="lp-secbtn" href="#layout">실제 화면 보기</a>
+          </div>
+          <div class="trust">
+            <span>기본 기능 평생 무료</span><span>Pro: 일회성 결제</span><span>규칙은 로컬 저장</span>
+          </div>
+        </div>
+        <div class="cmp">
+          <div class="cmp-bar">
+            <span class="lbl">변경 후 · 나만의 규칙과 레이아웃</span><span class="bge">실시간 미리보기</span>
+          </div>
+          <div class="cmp-stage">
+            <img src="../images/ui-layout-scene.png" width="1764" height="1626" fetchpriority="high" alt="두 레이아웃과 실시간 사이드바" data-site-alt="hero">
+          </div>
+          <div class="cmp-cap">
+            예시 화면이며 페이지와 설정에 따라 달라집니다
+          </div>
+        </div>
+      </section>
+      <section id="features" class="lp-split lp-shell">
+        <div class="split-c">
+          <p class="eyebrow">콘텐츠 숨기기</p>
+          <h2>보고 싶지 않은 내용은<br>눈앞에서 치우세요.</h2>
+          <p class="sec-lead">
+            방해 요소를 숨기고 적용 범위를 선택하세요.
+          </p>
+          <ul class="check">
+            <li>
+              <strong>Shorts 숨기기</strong><span>짧은 동영상 진입점과 카드를 줄입니다.</span>
+            </li>
+            <li>
+              <strong>‘관련성 높은’ 추천 숨기기</strong><span>지원 페이지에서 해당 추천 모듈을 숨깁니다.</span>
+            </li>
+            <li>
+              <strong>라이브 숨기기</strong><span>라이브를 원하지 않을 때 목록을 정리하세요.</span>
+            </li>
+            <li>
+              <strong>페이지 광고 숨기기 <span class="pill pill-pro">Pro</span></strong><span>인식 가능한 페이지 광고 요소를 숨깁니다.</span>
+            </li>
+          </ul>
+          <p class="fine">
+            각 항목을 끄거나 구독 페이지 또는 사이트 내 지원 범위에 적용할 수 있습니다.
+          </p>
+        </div>
+        <div class="split-img popup-visual">
+          <img src="../images/ui-popup-view.png" alt="콘텐츠 숨기기" width="664" height="1272" loading="lazy" data-site-alt="hiding">
+        </div>
+      </section>
+      <section id="filters" class="lp-split lp-split-rev lp-shell" style="border-top: 1px solid var(--line)">
+        <div class="split-c">
+          <p class="eyebrow">동영상 필터</p>
+          <h2>필터 조건은 내 손으로.</h2>
+          <p class="sec-lead">
+            시청 목적에 맞게 설정하고 검색을 줄이세요.
+          </p>
+          <ul class="check">
+            <li>
+              <strong>동영상 길이 <span class="pill pill-free">무료</span></strong><span>기본 길이를 선택하거나 최소·최대를 직접 지정합니다.</span>
+            </li>
+            <li>
+              <strong>게시일 <span class="pill pill-pro">Pro</span></strong><span>최근 영상이나 날짜 범위를 지정합니다.</span>
+            </li>
+            <li>
+              <strong>조회수 <span class="pill pill-pro">Pro</span></strong><span>최소 및 최대 조회수를 설정합니다.</span>
+            </li>
+            <li>
+              <strong>키워드와 채널
+                <span class="pill pill-pro">Pro</span></strong><span>제목이나 채널 이름으로 포함·제외 조건을 지정합니다.</span>
+            </li>
+          </ul>
+          <p class="fine">
+            텍스트 포함, 정확히 일치, 단어 일치 및 대소문자 구분을 지원합니다. 카드의 차단 아이콘으로 규칙을 빠르게 추가하세요.
+          </p>
+        </div>
+        <div class="split-img popup-visual">
+          <img src="../images/ui-popup-filters.png" alt="동영상 필터" width="664" height="1790" loading="lazy" data-site-alt="filters">
+        </div>
+      </section>
+      <section id="layout" class="layout-band">
+        <div class="lp-shell">
+          <div class="center">
+            <p class="eyebrow">카드 레이아웃 · 핵심 기능</p>
+            <h2>필터뿐 아니라 목록도 보기 좋게.</h2>
+            <p class="sec-lead">
+              구독 및 채널 동영상 카드를 따로 설정하세요. 현재 페이지의 사이드바에서 보며 조정합니다.
+            </p>
+            <div class="tagrow">
+              <span class="ftag pro">Pro 전용</span><span class="ftag">두 가지 독립 설정</span><span class="ftag">실시간 미리보기</span><span class="ftag">자동 저장</span>
+            </div>
+          </div>
+          <div class="layout-visual">
+            <img src="../images/ui-layout-scene.png" width="1764" height="1626" loading="lazy" alt="카드 레이아웃">
+          </div>
+          <div class="groups">
+            <div class="gcard">
+              <span class="gi">01</span>
+              <h3>레이아웃과 정보</h3>
+              <p>
+                썸네일 위치, 아바타, 정보 행, 점 3개 메뉴를 조정합니다.
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">02</span>
+              <h3>크기와 간격</h3>
+              <p>
+                좁게, 표준, 넓게를 선택하고 너비·썸네일·간격을 조정합니다.
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">03</span>
+              <h3>글꼴과 설명</h3>
+              <p>
+                제목, 채널명, 길이, 설명의 글자 크기와 줄 수를 조정합니다.
+              </p>
+            </div>
+            <div class="gcard">
+              <span class="gi">04</span>
+              <h3>텍스트 색상</h3>
+              <p>직접 색상을 지정하거나 페이지 색상으로 복원합니다.</p>
+            </div>
+          </div>
+          <p class="fine center">
+            해당 화면을 활성화하면 지원 페이지에 즉시 적용되어 별도 저장이 필요 없습니다.
+          </p>
+        </div>
+      </section>
+      <section id="personalize" class="lp-split lp-shell">
+        <div class="split-c">
+          <p class="eyebrow">프리셋과 맞춤 설정</p>
+          <h2>자주 쓰는 규칙을 저장하고<br>매번 새로 시작하지 마세요.</h2>
+          <ul class="check">
+            <li>
+              <strong>맞춤 프리셋
+                <span class="pill pill-pro">Pro</span></strong><span>키워드와 채널을 그룹으로 저장하고 필요할 때 필터에 추가합니다.</span>
+            </li>
+            <li>
+              <strong>설정 가져오기 / 내보내기
+                <span class="pill pill-pro">Pro</span></strong><span>백업하거나 다른 브라우저로 수동 이전합니다.</span>
+            </li>
+            <li>
+              <strong>테마와 외관</strong><span>Indigo는 무료, Pro는 Teal과 Amber를 제공합니다. 밝게·어둡게·시스템 모드는 모두 무료입니다.</span>
+            </li>
+            <li>
+              <strong>12개 언어</strong><span>처음에는 브라우저 언어와 지역을 따르며 직접 바꿀 수 있습니다.</span>
+            </li>
+          </ul>
+          <p class="fine">
+            Deutsch · English · Nederlands · español · français · italiano · polski · русский · Chinese (Simplified) · Chinese (Traditional) · Japanese · 한국어
+          </p>
+        </div>
+        <div class="split-img">
+          <img src="../images/ui-themes.png" width="1764" height="1384" loading="lazy" alt="테마와 외관">
+        </div>
+      </section>
+      <section id="steps" class="steps lp-shell" style="border-top: 1px solid var(--line)">
+        <div>
+          <p class="eyebrow">시작하기</p>
+          <h2>간단한 조정부터 시작하세요.</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step">
+            <span class="sn">01</span>
+            <h3>TidyTube 설치</h3>
+            <p>
+              Chrome 웹 스토어에서 추가하고 도구 모음에 고정합니다.
+            </p>
+          </div>
+          <div class="step">
+            <span class="sn">02</span>
+            <h3>YouTube 열기</h3>
+            <p>지원하는 YouTube 페이지에서 확장 프로그램 아이콘을 누릅니다.</p>
+          </div>
+          <div class="step">
+            <span class="sn">03</span>
+            <h3>보기 또는 필터 선택</h3>
+            <p>
+              길이 필터와 숨기기를 무료로 쓰고 필요하면 Pro를 이용하세요.
+            </p>
+          </div>
+          <div class="step">
+            <span class="sn">04</span>
+            <h3>계속 시청</h3>
+            <p>
+              설정이 자동 저장되고 선택한 범위에 즉시 적용됩니다.
+            </p>
+          </div>
+        </div>
+        <p class="fine center">
+          아이콘은 지원하는 YouTube 페이지에서만 활성화됩니다.
+        </p>
+      </section>
+      <section id="price" class="price-band">
+        <div class="lp-shell">
+          <div class="center">
+            <p class="eyebrow">요금</p>
+            <h2>기본은 무료. 한 번의 결제로 더 많은 제어.</h2>
+          </div>
+          <div class="price-grid">
+            <div class="pcard">
+              <h3>무료</h3>
+              <p class="pdesc-top">기본 기능 평생 무료</p>
+              <div class="pamt">US$0</div>
+              <p class="pdesc">
+                길이 필터와 콘텐츠 숨기기부터 시작하세요.
+              </p>
+              <div class="pbtn">
+                <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt="" style="width: 16px; height: 16px"><span>Chrome에 무료로 추가</span></a>
+              </div>
+              <ul class="pfeat">
+                <li>길이 필터</li>
+                <li>Shorts, 추천, 라이브 숨기기</li>
+                <li>Indigo 테마 및 밝게/어둡게</li>
+                <li>12개 언어</li>
+              </ul>
+            </div>
+            <div class="pcard pro">
+              <span class="pbadge">한 번 결제 · 영구 해제</span>
+              <h3>Pro</h3>
+              <p class="pdesc-top">한 번 결제로 영구 해제</p>
+              <div class="pamt">US$9.99 <small>일회성</small></div>
+              <p class="pdesc">
+                더 정밀하게 걸러내고 자유롭게 배치하세요.
+              </p>
+              <div class="pbtn">
+                <button type="button" class="btn btn-primary" data-open-pro="">
+                  확장 프로그램에서 Pro 구매
+                </button>
+              </div>
+              <p class="pnote">
+                설치 후 계정 및 Pro에서 로그인하고 구매하세요. 정기 구독이나 자동 갱신이 없습니다.
+              </p>
+              <ul class="pfeat">
+                <li>모든 무료 기능</li>
+                <li>게시일 및 조회수 필터</li>
+                <li>키워드 및 채널 규칙</li>
+                <li>빠른 차단과 프리셋 그룹</li>
+                <li>페이지 광고 숨기기</li>
+                <li>두 레이아웃과 실시간 사이드바</li>
+                <li>설정 가져오기 / 내보내기</li>
+                <li>Teal 및 Amber 테마</li>
+              </ul>
+            </div>
+          </div>
+          <details class="comparison lp-shell">
+            <summary>무료와 Pro 전체 비교 (19개 기능)</summary>
+            <div class="comparison-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">기능</th>
+                    <th scope="col">무료</th>
+                    <th scope="col">Pro</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-body">
+                  <!-- site-comparison:start -->
+                  <tr><th scope="row">기본 길이를 선택하거나 최소·최대를 직접 지정합니다.</th><td class="yes" aria-label="포함">✓</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">Shorts 숨기기</th><td class="yes" aria-label="포함">✓</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">‘관련성 높은’ 추천 숨기기</th><td class="yes" aria-label="포함">✓</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">라이브 숨기기</th><td class="yes" aria-label="포함">✓</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">최근 영상이나 날짜 범위를 지정합니다.</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">최소 및 최대 조회수를 설정합니다.</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">제목이나 채널 이름으로 포함·제외 조건을 지정합니다.</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">텍스트 포함, 정확히 일치, 단어 일치 및 대소문자 구분을 지원합니다. 카드의 차단 아이콘으로 규칙을 빠르게 추가하세요.</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">빠른 차단과 프리셋 그룹</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">맞춤 프리셋</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">페이지 광고 숨기기</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">두 레이아웃과 실시간 사이드바</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">실시간 미리보기</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">설정 가져오기 / 내보내기</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">Indigo 테마 및 밝게/어둡게</th><td class="yes" aria-label="포함">✓</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">Teal 및 Amber 테마</th><td class="no" aria-label="미포함">—</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">밝게 / 어둡게 / 시스템</th><td class="yes" aria-label="포함">✓</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">12개 언어</th><td class="yes" aria-label="포함">✓</td><td class="yes" aria-label="포함">✓</td></tr>
+                  <tr><th scope="row">전체 스위치, 범위 및 자동 저장</th><td class="yes" aria-label="포함">✓</td><td class="yes" aria-label="포함">✓</td></tr>
+    <!-- site-comparison:end -->
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="faq" class="faq lp-shell">
+        <h2>궁금한 점을 확인하세요.</h2>
+        <details open="">
+          <summary>무료 버전을 계속 쓸 수 있나요?</summary>
+          <p>
+            네. 길이 필터, Shorts·추천·라이브 숨기기, 기본 테마와 언어 설정은 무료입니다.
+          </p>
+        </details>
+        <details>
+          <summary>Pro는 정기 구독인가요?</summary>
+          <p>
+            아닙니다. 한 번 결제로 구매 시 안내된 Pro 기능을 영구 해제하며 자동 갱신은 없습니다.
+          </p>
+        </details>
+        <details>
+          <summary>어떤 페이지의 카드를 편집하나요?</summary>
+          <p>
+            YouTube 구독 및 채널 동영상 페이지입니다. 각각 저장하고 동시에 활성화할 수 있습니다.
+          </p>
+        </details>
+        <details>
+          <summary>변경 후 새로고침이나 저장이 필요한가요?</summary>
+          <p>
+            자동 저장되며 활성화된 화면의 지원 페이지에 실시간 적용됩니다.
+          </p>
+        </details>
+        <details>
+          <summary>모든 YouTube 광고를 건너뛰나요?</summary>
+          <p>
+            보장할 수 없습니다. Pro는 인식 가능한 페이지 광고를 숨기지만 모든 동영상 광고를 제거하지는 않습니다.
+          </p>
+        </details>
+        <details>
+          <summary>기기 간 규칙이 동기화되나요?</summary>
+          <p>
+            아닙니다. 규칙과 레이아웃은 로컬에 저장됩니다. Pro의 가져오기/내보내기로 수동 백업·이전할 수 있습니다.
+          </p>
+        </details>
+        <details>
+          <summary>YouTube 로그인이 필요한가요?</summary>
+          <p>
+            추가 YouTube 인증은 필요하지 않습니다. 구독 페이지 자체는 로그인이 필요할 수 있습니다. Pro 구매와 확인은 TidyTube 계정이 필요합니다.
+          </p>
+        </details>
+        <details>
+          <summary>일부 영상이 필터링되지 않는 이유는 뭔가요?</summary>
+          <p>
+            전체 스위치, 범위, 조건을 확인하세요. 정보 누락이나 페이지 구조 변경도 영향을 줄 수 있습니다.
+          </p>
+        </details>
+      </section>
+      <section class="finalcta lp-shell">
+        <div>
+          <p class="eyebrow">언제든 시작하세요</p>
+          <h2>나의 시청 방식에 맞는 YouTube.</h2>
+          <p>무료로 시작하고 필요할 때 Pro를 해제하세요.</p>
+        </div>
+        <a class="lp-chrome" style="font-size: 13px; padding: 12px 18px" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" alt=""><span>Chrome에 무료로 추가</span></a>
+      </section>
+    </main>
+    <footer class="lp-footer lp-shell">
+      <div class="fl">
+        <div class="lp-brand" style="font-size: 15px">
+          <img src="../images/logo.png" alt="" style="width: 24px; height: 24px"><span>TidyTube</span>
+        </div>
+        <nav class="flnav">
+          <a href="#steps">도움말</a><a href="../guide/" hreflang="en" data-site-text="guide">사용 가이드(영어)</a><a href="https://github.com/leozheng0729/source/issues" target="_blank" rel="noopener noreferrer">지원 문의</a><button type="button" data-policy="privacy">개인정보</button><button type="button" data-policy="terms">이용약관</button><button type="button" data-policy="refund">환불 정책</button>
+        </nav>
+      </div>
+      <nav class="site-languages" id="site-languages" aria-label="언어">
+        <!-- site-languages:start -->
+        <a href="../" data-locale="en" lang="en" hreflang="en">English</a>
+        <a href="../de/" data-locale="de" lang="de" hreflang="de">Deutsch</a>
+        <a href="../nl/" data-locale="nl" lang="nl" hreflang="nl">Nederlands</a>
+        <a href="../es/" data-locale="es" lang="es" hreflang="es">Español</a>
+        <a href="../fr/" data-locale="fr" lang="fr" hreflang="fr">Français</a>
+        <a href="../it/" data-locale="it" lang="it" hreflang="it">Italiano</a>
+        <a href="../pl/" data-locale="pl" lang="pl" hreflang="pl">Polski</a>
+        <a href="../ru/" data-locale="ru" lang="ru" hreflang="ru">Русский</a>
+        <a href="../zh-hans/" data-locale="zh_CN" lang="zh-Hans" hreflang="zh-Hans">中文（中国）</a>
+        <a href="../zh-hant/" data-locale="zh_TW" lang="zh-Hant" hreflang="zh-Hant">中文（台灣）</a>
+        <a href="../ja/" data-locale="ja" lang="ja" hreflang="ja">日本語</a>
+        <a href="../ko/" data-locale="ko" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+    <!-- site-languages:end -->
+      </nav>
+      <p class="disc">
+        TidyTube는 독립 확장 프로그램이며 YouTube 또는 Google과 제휴하거나 보증받지 않습니다. YouTube는 Google LLC의 상표입니다.
+      </p>
+    </footer>
+    <dialog id="pro-modal" class="site-dialog" aria-labelledby="pro-modal-title">
+      <button class="dialog-close" type="button" data-close-modal="" aria-label="닫기">
+        ×
+      </button>
+      <h2 id="pro-modal-title" tabindex="-1">
+        확장 프로그램에서 Pro 구매
+      </h2>
+      <p>TidyTube를 설치한 후 아래 단계를 따르세요:</p>
+      <ol class="upgrade-steps">
+        <li>
+          <strong>확장 프로그램 설치</strong>
+          <p>
+            Chrome 웹 스토어에서 추가하고 도구 모음에 고정합니다.
+          </p>
+        </li>
+        <li>
+          <strong>계정 및 Pro 열기</strong>
+          <p>
+            지원 페이지에서 아이콘을 눌러 계정 및 Pro를 엽니다.
+          </p>
+        </li>
+        <li>
+          <strong>로그인 및 구매</strong>
+          <p>
+            TidyTube에 로그인하고 US$9.99를 한 번 결제하여 Pro를 영구 해제하세요.
+          </p>
+        </li>
+      </ol>
+      <a class="btn btn-primary btn-block" href="https://chromewebstore.google.com/detail/tidytube-youtube-video-fi/mgfegjcpcmgehngcdaiomljenckdnenc" target="_blank" rel="noopener noreferrer"><img src="../images/chrome-icon.svg" width="16" height="16" alt=""><span>Chrome에 무료로 추가</span></a>
+    </dialog>
+    <dialog id="policy-dialog" class="site-dialog" aria-labelledby="policy-title">
+      <button class="dialog-close" type="button" data-close-modal="" aria-label="닫기">
+        ×
+      </button>
+      <h2 id="policy-title" tabindex="-1"></h2>
+      <p id="policy-copy"></p>
+      <a href="https://github.com/leozheng0729/source/issues" target="_blank" rel="noopener noreferrer">지원 문의</a>
+    </dialog>
+    <!-- site-settings:start -->
+    <script type="application/json" id="site-settings">{"language":"언어","close":"닫기","policies":{"privacy":["개인정보","규칙과 레이아웃은 로컬에 저장됩니다. 로그인과 확인은 온라인 인증, 결제는 Stripe를 사용합니다. 이 요약은 전체 개인정보 정책이 아닙니다. 자세한 내용은 개발자에게 문의하세요."],"terms":["이용약관","TidyTube는 지원 페이지용 독립 확장입니다. YouTube 변경이 기능에 영향을 줄 수 있습니다. Pro는 명시된 기능의 일회성 구매이며 자동 갱신이 없습니다. 전체 약관은 개발자에게 문의하세요."],"refund":["환불 정책","환불 조건은 개발자에게 확인하세요. 특정 기간을 보장하지 않습니다. 구매 이메일과 주문 번호를 제공하되 비밀번호나 전체 카드 정보는 보내지 마세요."]}}</script>
+    <!-- site-settings:end -->
+    <script defer="" src="../script.js"></script>
+  
+
+</body></html>

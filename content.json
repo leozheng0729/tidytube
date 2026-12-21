@@ -1,0 +1,82 @@
+{
+  "benefits": [
+    [
+      "Fine-grained filtering",
+      "Manage videos by upload date, view count, and combined keyword or channel conditions."
+    ],
+    [
+      "Quick block & presets",
+      "Add rules from a card or the right-click menu; save common terms and group them."
+    ],
+    [
+      "Flexible card layouts",
+      "Adjust layout, size, spacing, font, description and colors for Subscriptions and channel pages."
+    ],
+    [
+      "Live editing sidebar",
+      "Stay on the page, adjust and preview live; settings auto-save."
+    ],
+    ["More interface choices", "Unlock the Teal and Amber themes."],
+    [
+      "Page cleanup & backup",
+      "Hide recognizable ad elements, and import or export settings."
+    ]
+  ],
+  "comparison": [
+    ["Video duration filter with custom range", true],
+    ["Hide Shorts", true],
+    ["Hide \"Most relevant\" recommendations", true],
+    ["Hide live streams", true],
+    ["Upload-date filter with recent ranges and custom dates", false],
+    ["View-count filter with custom range", false],
+    ["Keyword / channel rules with include and exclude", false],
+    ["Case-sensitive, contains, exact and whole-word matching", false],
+    ["Quick block from cards and the right-click menu", false],
+    ["Custom preset words and groups", false],
+    ["Hide page ad elements", false],
+    ["Custom card layouts for Subscriptions and channel videos", false],
+    ["Card layout sidebar with live preview", false],
+    ["Import / export settings", false],
+    ["Indigo theme", true],
+    ["Teal & Amber themes", false],
+    ["Light / dark / system appearance", true],
+    ["12 interface languages", true],
+    ["Master toggle, feature scopes and auto-save", true]
+  ],
+  "paymentFaq": [
+    [
+      "Is this a one-time payment?",
+      "Yes. One payment permanently unlocks the Pro features listed at purchase — no monthly fee or auto-renewal."
+    ],
+    [
+      "How do I activate after purchase?",
+      "After payment, return here, sign in with your purchase account and verify benefits. If it doesn't unlock automatically, click Refresh benefits."
+    ],
+    [
+      "I already bought it — why does it still show Free?",
+      "Make sure the signed-in account matches the purchase account, then refresh benefits. If it still isn't restored, contact support with your order ID and purchase email — never send passwords or full card details."
+    ],
+    [
+      "Can I restore it after reinstalling?",
+      "You can re-verify Pro with your original purchase account. Restoring benefits does not restore local rules and layouts; export a settings backup beforehand."
+    ],
+    [
+      "Can I get a refund?",
+      "Contact support for the applicable refund conditions. No specific refund period is promised on this page."
+    ]
+  ],
+  "policies": {
+    "privacy": [
+      "Privacy policy",
+      "Rules and layouts are stored locally. Account sign-in and entitlement verification use online authentication services, and checkout is handled by Stripe. This summary is not a complete privacy policy. Contact the developer for the full policy and questions about your data."
+    ],
+    "terms": [
+      "Terms of use",
+      "TidyTube is an independent extension for supported YouTube pages. Features may be affected by YouTube page changes. Pro is a one-time purchase for the features listed at purchase; no automatic renewal is required. Contact the developer for the full terms."
+    ],
+    "refund": [
+      "Refund policy",
+      "Refund eligibility and conditions must be confirmed with the developer. This page does not promise a specific refund period. Contact support with your purchase email and order ID, never your password or full card details."
+    ]
+  }
+}
